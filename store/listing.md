@@ -19,6 +19,14 @@ Copy-ready metadata and answers for the Chrome Web Store Developer Dashboard.
 
 Field limit: 16,000 characters. Copy the plain-text contents of [`description.txt`](description.txt) (2,884 characters) directly into the Chrome Web Store description field. It contains no Markdown formatting.
  
+## What's new field
+
+Chrome Web Store allows a short release-notes note for each version (optional, but recommended):
+
+```text
+Fullscreen playback now keeps the overlay visible and correctly positioned when entering or leaving fullscreen, including in No movement mode.
+```
+
 ## Single purpose statement
 
 ```text
