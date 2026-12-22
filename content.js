@@ -508,11 +508,12 @@ pico.instantiate_detection_memory = function(size)
           try {
             const all = await chrome.storage.local.get(null);
             const keys = Object.keys(all || {});
-            detail = keys.length ? ` (storage keys: ${keys.join(', ')})` : ' (storage.local is empty)';
+            const id = (chrome.runtime && chrome.runtime.id) ? chrome.runtime.id : 'no-id';
+            detail = (keys.length ? ` (storage keys: ${keys.join(', ')})` : ' (storage.local is empty)') + ` [ext:${id}]`;
           } catch (e) {
             detail = ` (storage read error: ${e && e.message ? e.message : e})`;
           }
-          showBadge('Pumpkin Head: custom image not found.' + detail, 7000);
+          showBadge('Pumpkin Head: custom image not found.' + detail, 9000);
         }
       }).catch((e) => {
         state._customImageLoading = false;

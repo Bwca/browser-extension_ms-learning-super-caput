@@ -133,9 +133,11 @@ function readImageAsDataUrl(file, maxSize) {
 async function sendToActiveTab(message) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab && tab.id) await chrome.tabs.sendMessage(tab.id, message);
+    if (!tab || !tab.id) return { ok: false, reason: 'no active tab' };
+    await chrome.tabs.sendMessage(tab.id, message);
+    return { ok: true, tabId: tab.id };
   } catch (e) {
-    // Content script may not be present on this tab; storage change is the fallback.
+    return { ok: false, reason: (e && e.message) ? e.message : String(e) };
   }
 }
 
@@ -158,9 +160,11 @@ els.customImage.addEventListener('change', async () => {
       render();
     }
     // Also send directly to the active tab (works even if storage is scoped differently).
-    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: customImageData });
-    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setOverlay', value: 'custom' });
-    els.status.textContent = 'Custom image saved.';
+    const r1 = await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: customImageData });
+    const r2 = await sendToActiveTab({ type: 'PH_COMMAND', command: 'setOverlay', value: 'custom' });
+    const id = (chrome.runtime && chrome.runtime.id) ? chrome.runtime.id : 'no-id';
+    const msg = (r1 && r1.ok) ? 'sent to tab' : `tab send failed: ${(r1 && r1.reason) || 'unknown'}`;
+    els.status.textContent = `Custom image saved (${msg}). [ext:${id}]`;
   } catch (err) {
     console.error(err);
     els.status.textContent = (err && err.message) ? err.message : 'Could not load that image.';
