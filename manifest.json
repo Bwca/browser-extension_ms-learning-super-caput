@@ -7,8 +7,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://learn.microsoft.com/*",
-    "https://learn-video.azurefd.net/*"
+    "<all_urls>"
   ],
   "action": {
     "default_title": "Pumpkin Head",
@@ -28,7 +27,7 @@
   "content_scripts": [
     {
       "matches": [
-        "https://learn-video.azurefd.net/*"
+        "<all_urls>"
       ],
       "js": [
         "content.js"
@@ -46,7 +45,7 @@
         "vendor/mediapipe/*"
       ],
       "matches": [
-        "https://learn-video.azurefd.net/*"
+        "<all_urls>"
       ]
     }
   ]
