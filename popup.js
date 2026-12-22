@@ -81,7 +81,7 @@ function render() {
     ? (settings.mode === 'auto'
       ? `Auto mode: ${name.toLowerCase()} tracking faces on video pages.${customNote}`
       : `Manual mode: drag/resize the ${name.toLowerCase()} on the video.${customNote}`)
-    : 'Pumpkin Head is off.';
+    : 'Super Caput is off.';
 }
 
 async function save(patch = {}) {

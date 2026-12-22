@@ -1,6 +1,6 @@
 # Third-party notices
 
-Pumpkin Head includes the following third-party components baked directly into
+Super Caput includes the following third-party components baked directly into
 `content.js` (no network requests at runtime).
 
 ## pico.js

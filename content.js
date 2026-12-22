@@ -136,7 +136,7 @@
 
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function log(...args) { console.log('[PumpkinHead]', ...args); }
+  function log(...args) { console.log('[SuperCaput]', ...args); }
 
   function showBadge(msg, ms = 2600) {
     let badge = document.getElementById('ph-badge');
@@ -403,7 +403,7 @@ pico.instantiate_detection_memory = function(size)
     state.detectorReady = true;
     log('pico.js face detector ready (baked in, no imports).');
   } catch (e) {
-    console.error('[PumpkinHead] Failed to unpack facefinder cascade:', e);
+    console.error('[SuperCaput] Failed to unpack facefinder cascade:', e);
     state.detectorReady = false;
   }
 
@@ -520,7 +520,7 @@ pico.instantiate_detection_memory = function(size)
     if (!state.settings.enabled) hidePumpkin();
     if (s.recalibrateAt && s.recalibrateAt !== prevRecal) {
       state.target = null; state.current = null; state.lastFaceSeenAt = 0; state.noFaceHintShown = false; state.startedAt = performance.now();
-      showBadge('Pumpkin Head: recalibrating...');
+      showBadge('Super Caput: recalibrating...');
     }
   }
 
@@ -545,13 +545,13 @@ pico.instantiate_detection_memory = function(size)
           } catch (e) {
             detail = ` (storage read error: ${e && e.message ? e.message : e})`;
           }
-          showBadge('Pumpkin Head: custom image not found.' + detail, 9000);
+          showBadge('Super Caput: custom image not found.' + detail, 9000);
         }
       }).catch((e) => {
         state._customImageLoading = false;
         if (!state._customImageWarned) {
           state._customImageWarned = true;
-          showBadge('Pumpkin Head: custom image load error: ' + (e && e.message ? e.message : e), 7000);
+          showBadge('Super Caput: custom image load error: ' + (e && e.message ? e.message : e), 7000);
         }
       });
     } else if (state.settings.overlay === 'custom' && state.customImage) {
@@ -750,7 +750,7 @@ pico.instantiate_detection_memory = function(size)
           log('Detection error (falling back to manual):', e && e.message ? e.message : e);
           state.detectorReady = false;
           applyMode();
-          showBadge('Pumpkin Head: face detection error — switched to manual mode. Drag the pumpkin where you want it.', 4500);
+          showBadge('Super Caput: face detection error — switched to manual mode. Drag the overlay where you want it.', 4500);
         }
       }
       const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
@@ -758,7 +758,7 @@ pico.instantiate_detection_memory = function(size)
         hidePumpkin();
         if (!state.noFaceHintShown && state.startedAt && (performance.now() - state.startedAt) > 8000) {
           state.noFaceHintShown = true;
-          showBadge('Pumpkin Head: no face detected (yet). If the tutor is visible, try Manual mode or Recalibrate.', 4500);
+          showBadge('Super Caput: no face detected (yet). If the tutor is visible, try Manual mode or Recalibrate.', 4500);
         }
         return;
       }
@@ -803,7 +803,7 @@ pico.instantiate_detection_memory = function(size)
     if (cmd === 'setEnabled') { state.settings.enabled = !!message.value; saveManualPosition(); sendResponse({ ok: true, enabled: state.settings.enabled }); return; }
     if (cmd === 'setMode') { state.settings.mode = message.value === 'manual' ? 'manual' : 'auto'; applyMode(); saveManualPosition(); sendResponse({ ok: true, mode: state.settings.mode, detectorAvailable: state.detectorReady }); return; }
     if (cmd === 'setPadding') { state.settings.padding = clamp(Number(message.value) || 0, 0, 1.5); saveManualPosition(); sendResponse({ ok: true, padding: state.settings.padding }); return; }
-    if (cmd === 'recalibrate') { state.target = null; state.current = null; state.lastFaceSeenAt = 0; state.noFaceHintShown = false; state.startedAt = performance.now(); showBadge('Pumpkin Head: recalibrating...'); sendResponse({ ok: true }); return; }
+    if (cmd === 'recalibrate') { state.target = null; state.current = null; state.lastFaceSeenAt = 0; state.noFaceHintShown = false; state.startedAt = performance.now(); showBadge('Super Caput: recalibrating...'); sendResponse({ ok: true }); return; }
     // WIP: custom image overlay feature hidden in UI for now.
     if (cmd === 'setCustomImage') {
       state.customImage = typeof message.value === 'string' ? message.value : '';
@@ -857,8 +857,8 @@ pico.instantiate_detection_memory = function(size)
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { init().catch((e) => console.error('[PumpkinHead] init failed', e)); }, { once: true });
+    document.addEventListener('DOMContentLoaded', () => { init().catch((e) => console.error('[SuperCaput] init failed', e)); }, { once: true });
   } else {
-    init().catch((e) => console.error('[PumpkinHead] init failed', e));
+    init().catch((e) => console.error('[SuperCaput] init failed', e));
   }
 })();

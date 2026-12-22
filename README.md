@@ -1,4 +1,4 @@
-# pumpkin_head
+# Super Caput
 
 A small browser extension that covers the AI tutor face in Microsoft Learn videos with an overlay (pumpkin, bucket, or paper bag).
 
