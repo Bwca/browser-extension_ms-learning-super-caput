@@ -497,16 +497,30 @@ pico.instantiate_detection_memory = function(size)
     // Lazy-load custom image if needed (e.g. storage change missed).
     if (state.settings.overlay === 'custom' && !state.customImage && !state._customImageLoading) {
       state._customImageLoading = true;
-      loadCustomImage().then(() => {
+      loadCustomImage().then(async () => {
         state._customImageLoading = false;
         if (state.customImage) {
           const p = document.getElementById('ph-pumpkin');
           if (p) { p.dataset.overlay = ''; p.dataset.customSrc = ''; }
         } else if (!state._customImageWarned) {
           state._customImageWarned = true;
-          showBadge('Pumpkin Head: custom image not found. Re-upload it in the extension popup.', 5000);
+          let detail = '';
+          try {
+            const all = await chrome.storage.local.get(null);
+            const keys = Object.keys(all || {});
+            detail = keys.length ? ` (storage keys: ${keys.join(', ')})` : ' (storage.local is empty)';
+          } catch (e) {
+            detail = ` (storage read error: ${e && e.message ? e.message : e})`;
+          }
+          showBadge('Pumpkin Head: custom image not found.' + detail, 7000);
         }
-      }).catch(() => { state._customImageLoading = false; });
+      }).catch((e) => {
+        state._customImageLoading = false;
+        if (!state._customImageWarned) {
+          state._customImageWarned = true;
+          showBadge('Pumpkin Head: custom image load error: ' + (e && e.message ? e.message : e), 7000);
+        }
+      });
     } else if (state.settings.overlay === 'custom' && state.customImage) {
       state._customImageWarned = false;
     }
