@@ -1,6 +1,6 @@
 # Super Caput
 
-A small browser extension that covers the AI tutor face in Microsoft Learn videos with an overlay (pumpkin, bucket, or paper bag).
+A browser extension that covers the AI tutor's face in Microsoft Learn training videos with a selectable overlay (pumpkin, bucket, or paper bag). Face tracking runs entirely locally with no external requests.
 
 ## Why
 

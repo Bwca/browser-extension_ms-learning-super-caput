@@ -16,7 +16,7 @@
   height: 160px;
   pointer-events: none;
   transform: translate(-9999px, -9999px);
-  transition: opacity 120ms ease-out;
+  transition: opacity 70ms ease-out;
   opacity: 0;
   will-change: transform, width, height, opacity;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));

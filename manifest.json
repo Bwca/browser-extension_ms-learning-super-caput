@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Super Caput",
-  "version": "0.3.11",
-  "description": "Covers the AI tutor face in Microsoft Learn videos with an overlay. (Baked-in face detector, no external requests.)",
+  "version": "0.3.12",
+  "description": "Covers the AI tutor's face in Microsoft Learn training videos with a selectable overlay. Runs locally; no external requests.",
   "permissions": [
     "storage",
     "unlimitedStorage"
