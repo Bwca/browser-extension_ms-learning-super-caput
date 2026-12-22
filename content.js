@@ -46,6 +46,7 @@
     </svg>`,
     bucket: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,110) scale(1.2,0.8) translate(-100,-110)">
       <defs>
         <linearGradient id="ph-b" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stop-color="#8a8a8a"/>
@@ -69,9 +70,11 @@
       <!-- small handle nubs on sides -->
       <path d="M40 126 C28 128, 28 150, 42 156" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
       <path d="M160 126 C172 128, 172 150, 158 156" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
-    </svg>`,
+    
+      </g></svg>`,
     bag: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,110) scale(1.2,0.8) translate(-100,-110)">
       <defs>
         <linearGradient id="ph-p" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stop-color="#cfa05a"/>
@@ -94,7 +97,8 @@
       <path d="M86 138 C96 130, 104 130, 114 138" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
       <!-- subtle bottom edge shadow (no ring/hole) -->
       <path d="M46 170 C72 188, 128 188, 154 170" fill="none" stroke="#8a6235" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
-    </svg>`
+    
+      </g></svg>`
   };
 
   function getOverlaySvg() {
