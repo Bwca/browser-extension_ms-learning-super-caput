@@ -19,8 +19,8 @@ const els = {
   resetManual: document.getElementById('resetManual'),
   status: document.getElementById('status'),
   customRow: document.getElementById('customRow'),
-  customImage: document.getElementById('customImage'),
   customPreview: document.getElementById('customPreview'),
+  openUpload: document.getElementById('openUpload'),
   clearCustom: document.getElementById('clearCustom')
 };
 
@@ -29,6 +29,17 @@ let customImageData = '';
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
+}
+
+async function sendToActiveTab(message) {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab || !tab.id) return { ok: false, reason: 'no active tab' };
+    await chrome.tabs.sendMessage(tab.id, message);
+    return { ok: true, tabId: tab.id };
+  } catch (e) {
+    return { ok: false, reason: (e && e.message) ? e.message : String(e) };
+  }
 }
 
 async function load() {
@@ -101,76 +112,8 @@ els.padding.addEventListener('input', () => {
 els.recalibrate.addEventListener('click', () => save({ recalibrateAt: Date.now() }));
 els.resetManual.addEventListener('click', () => save({ manual: { ...DEFAULTS.manual } }));
 
-function readImageAsDataUrl(file, maxSize) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Could not read image file.'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Could not load image.'));
-      img.onload = () => {
-        let w = img.width || 1;
-        let h = img.height || 1;
-        const scale = Math.min(1, maxSize / Math.max(w, h));
-        w = Math.max(1, Math.round(w * scale));
-        h = Math.max(1, Math.round(h * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        // Prefer PNG (keeps transparency), fall back to JPEG if needed.
-        const png = canvas.toDataURL('image/png');
-        resolve(png);
-      };
-      img.src = String(reader.result || '');
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-async function sendToActiveTab(message) {
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab || !tab.id) return { ok: false, reason: 'no active tab' };
-    await chrome.tabs.sendMessage(tab.id, message);
-    return { ok: true, tabId: tab.id };
-  } catch (e) {
-    return { ok: false, reason: (e && e.message) ? e.message : String(e) };
-  }
-}
-
-els.customImage.addEventListener('change', async () => {
-  const file = els.customImage.files && els.customImage.files[0];
-  if (!file) return;
-  try {
-    customImageData = await readImageAsDataUrl(file, 384);
-    await chrome.storage.local.set({ phCustomImage: customImageData });
-    // Verify round-trip (catches quota/silent failures).
-    const check = await chrome.storage.local.get('phCustomImage');
-    if (!check || !check.phCustomImage) {
-      throw new Error('Image was not saved (storage limit?). Try a smaller image.');
-    }
-    customImageData = check.phCustomImage;
-    // Auto-select custom overlay when an image is uploaded.
-    if (settings.overlay !== 'custom') {
-      await save({ overlay: 'custom', motion: settings.motion === 'smooth' ? 'stable' : settings.motion });
-    } else {
-      render();
-    }
-    // Also send directly to the active tab (works even if storage is scoped differently).
-    const r1 = await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: customImageData });
-    const r2 = await sendToActiveTab({ type: 'PH_COMMAND', command: 'setOverlay', value: 'custom' });
-    const id = (chrome.runtime && chrome.runtime.id) ? chrome.runtime.id : 'no-id';
-    const msg = (r1 && r1.ok) ? 'sent to tab' : `tab send failed: ${(r1 && r1.reason) || 'unknown'}`;
-    els.status.textContent = `Custom image saved (${msg}). [ext:${id}]`;
-  } catch (err) {
-    console.error(err);
-    els.status.textContent = (err && err.message) ? err.message : 'Could not load that image.';
-  } finally {
-    els.customImage.value = '';
-  }
+els.openUpload.addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('upload.html') });
 });
 
 els.clearCustom.addEventListener('click', async () => {

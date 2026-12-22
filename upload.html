@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pumpkin Head - Custom Image</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body { min-width: 360px; max-width: 520px; margin: 24px auto; }
+      .preview-wrap { display:flex; justify-content:center; padding: 16px 0 8px; }
+      .preview-big {
+        width: 160px; height: 160px; object-fit: contain; border-radius: 12px;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      }
+      .preview-big.empty { opacity: 0.35; }
+      .note { font-size: 12px; color: #cfc8bd; line-height: 1.4; margin: 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Custom overlay image</h1>
+          <p class="sub">Upload an image to use as the overlay.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="preview-wrap">
+          <img id="preview" class="preview-big empty" alt="Custom overlay preview" />
+        </div>
+
+        <div class="row actions" style="justify-content:center;">
+          <label class="btn file-btn">
+            Choose image
+            <input id="file" type="file" accept="image/*" class="file-input" />
+          </label>
+          <button id="clear" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+
+        <p id="status" class="status">Choose an image file. It will be saved locally in the extension.</p>
+        <p class="note">Tip: use an image with a transparent background (PNG) for best results. The popup closes when a file picker opens, so this page is used for uploads.</p>
+      </section>
+    </main>
+    <script src="upload.js"></script>
+  </body>
+</html>
