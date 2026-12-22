@@ -5,3 +5,6 @@ Thumbs.db
 *.log
 web-ext-artifacts/
 dist/
+*.zip
+*.crx
+*.pem
