@@ -81,13 +81,17 @@ async function save(patch = {}) {
 
 els.enabled.addEventListener('change', () => save({ enabled: els.enabled.checked }));
 els.mode.addEventListener('change', () => save({ mode: els.mode.value }));
-els.overlay.addEventListener('change', () => {
+els.overlay.addEventListener('change', async () => {
   const overlay = els.overlay.value;
   // Solid overlays look better without wobble.
   let motion = settings.motion;
   if ((overlay === 'bucket' || overlay === 'bag' || overlay === 'custom') && settings.motion === 'smooth') motion = 'stable';
   if (overlay === 'pumpkin' && settings.motion === 'stable') motion = 'smooth';
-  save({ overlay, motion });
+  await save({ overlay, motion });
+  if (overlay === 'custom' && customImageData) {
+    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: customImageData });
+    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setOverlay', value: 'custom' });
+  }
 });
 els.motion.addEventListener('change', () => save({ motion: els.motion.value }));
 els.padding.addEventListener('input', () => {
@@ -126,6 +130,15 @@ function readImageAsDataUrl(file, maxSize) {
   });
 }
 
+async function sendToActiveTab(message) {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab && tab.id) await chrome.tabs.sendMessage(tab.id, message);
+  } catch (e) {
+    // Content script may not be present on this tab; storage change is the fallback.
+  }
+}
+
 els.customImage.addEventListener('change', async () => {
   const file = els.customImage.files && els.customImage.files[0];
   if (!file) return;
@@ -144,6 +157,9 @@ els.customImage.addEventListener('change', async () => {
     } else {
       render();
     }
+    // Also send directly to the active tab (works even if storage is scoped differently).
+    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: customImageData });
+    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setOverlay', value: 'custom' });
     els.status.textContent = 'Custom image saved.';
   } catch (err) {
     console.error(err);
@@ -156,6 +172,7 @@ els.customImage.addEventListener('change', async () => {
 els.clearCustom.addEventListener('click', async () => {
   customImageData = '';
   await chrome.storage.local.remove('phCustomImage');
+  await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: '' });
   render();
 });
 

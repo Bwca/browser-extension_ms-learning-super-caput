@@ -771,6 +771,30 @@ pico.instantiate_detection_memory = function(size)
     if (cmd === 'setMode') { state.settings.mode = message.value === 'manual' ? 'manual' : 'auto'; applyMode(); saveManualPosition(); sendResponse({ ok: true, mode: state.settings.mode, detectorAvailable: state.detectorReady }); return; }
     if (cmd === 'setPadding') { state.settings.padding = clamp(Number(message.value) || 0, 0, 1.5); saveManualPosition(); sendResponse({ ok: true, padding: state.settings.padding }); return; }
     if (cmd === 'recalibrate') { state.target = null; state.current = null; state.lastFaceSeenAt = 0; state.noFaceHintShown = false; state.startedAt = performance.now(); showBadge('Pumpkin Head: recalibrating...'); sendResponse({ ok: true }); return; }
+    if (cmd === 'setCustomImage') {
+      state.customImage = typeof message.value === 'string' ? message.value : '';
+      const pumpkin = document.getElementById('ph-pumpkin');
+      if (pumpkin) { pumpkin.dataset.overlay = ''; pumpkin.dataset.customSrc = ''; }
+      ensureOverlay();
+      // Persist in this extension's storage too (helps if popup/content came from different install).
+      try { chrome.storage.local.set({ phCustomImage: state.customImage }); } catch (e) {}
+      sendResponse({ ok: true, hasCustomImage: !!state.customImage });
+      return;
+    }
+    if (cmd === 'setOverlay') {
+      const allowed = ['pumpkin', 'bucket', 'bag', 'custom'];
+      if (allowed.includes(message.value)) {
+        state.settings.overlay = message.value;
+        if (!state.settings.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
+          state.settings.motion = 'stable';
+        }
+        const pumpkin = document.getElementById('ph-pumpkin');
+        if (pumpkin) { pumpkin.dataset.overlay = ''; pumpkin.dataset.customSrc = ''; }
+        ensureOverlay();
+      }
+      sendResponse({ ok: true, overlay: state.settings.overlay });
+      return;
+    }
   }
 
   async function init() {
