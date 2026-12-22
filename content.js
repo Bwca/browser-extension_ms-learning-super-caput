@@ -5,7 +5,7 @@
     enabled: true,
     mode: 'auto', // 'auto' | 'manual'
     overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
-    padding: 0.9,
+    padding: 1.4,
     manual: { x: 0.72, y: 0.58, size: 0.28 } // relative to video content rect
   };
 
@@ -531,12 +531,13 @@ pico.instantiate_detection_memory = function(size)
     const faceCy = vr.top + (bbox.y + bbox.height / 2) * scaleY;
     const faceW = bbox.width * scaleX;
     const faceH = bbox.height * scaleY;
-    const pad = 1 + clamp(Number(state.settings.padding) || 0, 0, 2.5);
-    // Face box is smaller than the full head; scale up generously.
-    const size = clamp(Math.max(faceW, faceH) * pad, 40, Math.max(vr.width, vr.height) * 1.2);
+    // Floor so old saved settings don't make it tiny.
+    const pad = 1 + clamp(Number(state.settings.padding) || 0, 0.8, 3.0);
+    // Face box is smaller than full head; cover the whole head.
+    const size = clamp(Math.max(faceW, faceH) * pad, 40, Math.max(vr.width, vr.height) * 1.5);
     const x = faceCx - size / 2;
-    // Shift up so overlay covers forehead/top of head, not just the face.
-    const y = faceCy - size / 2 - size * 0.18;
+    // Center on face but bias upward slightly so top of head is covered.
+    const y = faceCy - size * 0.56;
     return { x, y, size };
   }
 

@@ -2,7 +2,7 @@ const DEFAULTS = {
   enabled: true,
   mode: 'auto',
   overlay: 'pumpkin',
-  padding: 0.9,
+  padding: 1.4,
   manual: { x: 0.72, y: 0.58, size: 0.28 },
   recalibrateAt: 0
 };
@@ -27,6 +27,7 @@ function clamp(v, min, max) {
 async function load() {
   const stored = await chrome.storage.sync.get('phSettings');
   settings = { ...DEFAULTS, ...(stored.phSettings || {}), manual: { ...DEFAULTS.manual, ...((stored.phSettings || {}).manual || {}) } };
+  if (Number(settings.padding) < 0.8) settings.padding = DEFAULTS.padding;
   render();
 }
 
@@ -34,7 +35,7 @@ function render() {
   els.enabled.checked = !!settings.enabled;
   els.mode.value = settings.mode === 'manual' ? 'manual' : 'auto';
   els.overlay.value = settings.overlay || 'pumpkin';
-  const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 2.5) * 100);
+  const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
   const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag' }[settings.overlay] || 'Pumpkin';
@@ -59,7 +60,7 @@ els.enabled.addEventListener('change', () => save({ enabled: els.enabled.checked
 els.mode.addEventListener('change', () => save({ mode: els.mode.value }));
 els.overlay.addEventListener('change', () => save({ overlay: els.overlay.value }));
 els.padding.addEventListener('input', () => {
-  const v = clamp(Number(els.padding.value) / 100, 0, 2.5);
+  const v = clamp(Number(els.padding.value) / 100, 0, 3.0);
   save({ padding: v });
 });
 els.recalibrate.addEventListener('click', () => save({ recalibrateAt: Date.now() }));
