@@ -46,7 +46,7 @@
     </svg>`,
     bucket: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
-      <g class="ph-scale" transform="translate(100,110) scale(1.2,0.8) translate(-100,-110)">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
       <defs>
         <linearGradient id="ph-b" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stop-color="#8a8a8a"/>
@@ -74,7 +74,7 @@
       </g></svg>`,
     bag: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
-      <g class="ph-scale" transform="translate(100,110) scale(1.2,0.8) translate(-100,-110)">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
       <defs>
         <linearGradient id="ph-p" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stop-color="#cfa05a"/>
