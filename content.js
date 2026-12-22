@@ -358,13 +358,26 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function log(...args) { console.log('[SuperCaput]', ...args); }
 
+  function overlayHost() {
+    // Fullscreen elements live in the browser's top layer: siblings outside the
+    // fullscreen element are not painted. Host our UI inside it when possible.
+    const fs = document.fullscreenElement || document.webkitFullscreenElement || null;
+    if (fs && fs !== document.documentElement && fs.tagName !== 'VIDEO') return fs;
+    return document.documentElement;
+  }
+
+  function mountInOverlayHost(el) {
+    const host = overlayHost();
+    if (el.parentElement !== host) host.appendChild(el);
+  }
+
   function showBadge(msg, ms = 2600) {
     let badge = document.getElementById('ph-badge');
     if (!badge) {
       badge = document.createElement('div');
       badge.id = 'ph-badge';
-      document.documentElement.appendChild(badge);
     }
+    mountInOverlayHost(badge);
     badge.textContent = msg;
     badge.classList.add('ph-visible');
     clearTimeout(state.badgeTimer);
@@ -784,8 +797,12 @@ pico.instantiate_detection_memory = function(size)
       root = document.createElement('div');
       root.id = 'ph-overlay-root';
       root.setAttribute('aria-hidden', 'true');
-      document.documentElement.appendChild(root);
+      mountInOverlayHost(root);
+    } else {
+      mountInOverlayHost(root);
     }
+    const badge = document.getElementById('ph-badge');
+    if (badge) mountInOverlayHost(badge);
     let pumpkin = document.getElementById('ph-pumpkin');
     const key = getOverlayKey();
     const customSrc = (state.settings.overlay === 'custom' && state.customImage) ? state.customImage : '';
@@ -1066,6 +1083,16 @@ pico.instantiate_detection_memory = function(size)
     }
   }
 
+  function onFullscreenChange() {
+    // The video rect changes between normal and fullscreen layout. Clear the
+    // placement so the next detection computes fresh coordinates (important
+    // for "No movement" mode) and re-mount the overlay in the fullscreen layer.
+    state.target = null;
+    state.current = null;
+    state.lastDetectionAt = 0;
+    ensureOverlay();
+  }
+
   async function init() {
     log('Script loaded.', { url: location.href, readyState: document.readyState });
     await loadSettings();
@@ -1074,6 +1101,10 @@ pico.instantiate_detection_memory = function(size)
     applyMode();
     try { chrome.runtime.onMessage.addListener(onMessage); } catch (e) {}
     try { chrome.storage.onChanged.addListener(onSettingsChanged); } catch (e) {}
+    try {
+      document.addEventListener('fullscreenchange', onFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    } catch (e) {}
 
     state.video = await waitForVideo(20000);
     if (state.video) log('Video found.', state.video);
