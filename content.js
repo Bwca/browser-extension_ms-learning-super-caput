@@ -634,22 +634,30 @@ pico.instantiate_detection_memory = function(size)
     applyMode();
 
     if (isAutoMode()) {
-      if ((ts - state.lastDetectionAt) > 180 && video.readyState >= 2 && video.videoWidth) {
-        state.lastDetectionAt = ts;
-        try {
-          const faces = detectFacesOnVideo(video);
-          if (faces.length) {
-            state.lastFaceSeenAt = performance.now();
-            state.noFaceHintShown = false;
-            const target = faceToTarget(faces[0], video);
-            if (target) state.target = target;
+      const noMovement = state.settings.motion === 'none';
+      const hasPlacement = !!(state.target && state.current);
+      // In "no movement" mode, keep the initial placement until recalibrated.
+      if (!(noMovement && hasPlacement)) {
+        if ((ts - state.lastDetectionAt) > 180 && video.readyState >= 2 && video.videoWidth) {
+          state.lastDetectionAt = ts;
+          try {
+            const faces = detectFacesOnVideo(video);
+            if (faces.length) {
+              state.lastFaceSeenAt = performance.now();
+              state.noFaceHintShown = false;
+              const target = faceToTarget(faces[0], video);
+              if (target) state.target = target;
+            }
+          } catch (e) {
+            log('Detection error (falling back to manual):', e && e.message ? e.message : e);
+            state.detectorReady = false;
+            applyMode();
+            showBadge('Pumpkin Head: face detection error — switched to manual mode. Drag the pumpkin where you want it.', 4500);
           }
-        } catch (e) {
-          log('Detection error (falling back to manual):', e && e.message ? e.message : e);
-          state.detectorReady = false;
-          applyMode();
-          showBadge('Pumpkin Head: face detection error — switched to manual mode. Drag the pumpkin where you want it.', 4500);
         }
+      } else {
+        // Still mark as seen so the overlay doesn't hide.
+        state.lastFaceSeenAt = performance.now();
       }
       const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
       if (!seenRecently || !state.target) {
@@ -668,10 +676,22 @@ pico.instantiate_detection_memory = function(size)
     if (!state.target) { hidePumpkin(); return; }
     if (!state.current) { state.current = { ...state.target }; }
     else {
-      const t = isAutoMode() ? 0.28 : 1;
-      state.current.x = lerp(state.current.x, state.target.x, t);
-      state.current.y = lerp(state.current.y, state.target.y, t);
-      state.current.size = lerp(state.current.size, state.target.size, t);
+      if (!isAutoMode()) {
+        state.current = { ...state.target };
+      } else {
+        const motion = state.settings.motion || 'smooth';
+        if (motion === 'none') {
+          // No movement: keep placement fixed.
+          state.current = { ...state.current };
+        } else {
+          const stable = motion === 'stable';
+          const tp = stable ? 0.12 : 0.28;
+          const ts = stable ? 0.04 : 0.28;
+          state.current.x = lerp(state.current.x, state.target.x, tp);
+          state.current.y = lerp(state.current.y, state.target.y, tp);
+          state.current.size = lerp(state.current.size, state.target.size, ts);
+        }
+      }
     }
     showPumpkin();
     setPumpkinRect(state.current.x, state.current.y, state.current.size);

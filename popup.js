@@ -40,7 +40,7 @@ function render() {
   els.enabled.checked = !!settings.enabled;
   els.mode.value = settings.mode === 'manual' ? 'manual' : 'auto';
   els.overlay.value = settings.overlay || 'pumpkin';
-  els.motion.value = settings.motion === 'stable' ? 'stable' : 'smooth';
+  els.motion.value = (settings.motion === 'stable' || settings.motion === 'none') ? settings.motion : 'smooth';
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
@@ -67,7 +67,9 @@ els.mode.addEventListener('change', () => save({ mode: els.mode.value }));
 els.overlay.addEventListener('change', () => {
   const overlay = els.overlay.value;
   // Solid overlays look better without wobble.
-  const motion = (overlay === 'bucket' || overlay === 'bag') ? 'stable' : settings.motion;
+  let motion = settings.motion;
+  if ((overlay === 'bucket' || overlay === 'bag') && settings.motion === 'smooth') motion = 'stable';
+  if (overlay === 'pumpkin' && settings.motion === 'stable') motion = 'smooth';
   save({ overlay, motion });
 });
 els.motion.addEventListener('change', () => save({ motion: els.motion.value }));
