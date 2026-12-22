@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pumpkin Head</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="40" height="40">
+            <defs>
+              <radialGradient id="pg" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#ffb35a"/>
+                <stop offset="60%" stop-color="#f28c28"/>
+                <stop offset="100%" stop-color="#cc5a00"/>
+              </radialGradient>
+            </defs>
+            <rect x="94" y="18" width="14" height="20" rx="5" fill="#6b8e23"/>
+            <ellipse cx="100" cy="112" rx="84" ry="72" fill="url(#pg)"/>
+            <polygon points="62,92 82,74 88,100" fill="#3a1f00"/>
+            <polygon points="138,92 118,74 112,100" fill="#3a1f00"/>
+            <polygon points="100,98 92,122 108,122" fill="#3a1f00"/>
+            <path d="M58 132 L72 130 L78 142 L92 130 L100 144 L108 130 L122 142 L128 130 L142 132 L138 152 L124 148 L114 160 L100 150 L86 160 L76 148 L62 152 Z" fill="#3a1f00"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Pumpkin Head</h1>
+          <p class="sub">Cover the uncanny AI tutor.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <label class="row toggle-row">
+          <span class="label">Enabled</span>
+          <input id="enabled" type="checkbox" class="toggle" />
+        </label>
+
+        <label class="row">
+          <span class="label">Mode</span>
+          <select id="mode" class="select">
+            <option value="auto">Auto (face tracking)</option>
+            <option value="manual">Manual (drag to place)</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <span class="label">Padding <span id="paddingValue" class="muted"></span></span>
+          <input id="padding" type="range" min="0" max="100" value="35" class="range" />
+        </label>
+
+        <div class="row actions">
+          <button id="recalibrate" class="btn" type="button">Recalibrate</button>
+          <button id="resetManual" class="btn btn-secondary" type="button">Reset position</button>
+        </div>
+      </section>
+
+      <p id="status" class="status">Settings apply to Microsoft Learn video player tabs.</p>
+      <p class="hint">Tip: in Manual mode, drag the pumpkin and use the mouse wheel to resize it.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

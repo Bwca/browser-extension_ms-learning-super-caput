@@ -1,0 +1,134 @@
+:root {
+  --bg: #1a1410;
+  --card: #2a211a;
+  --text: #f6efe7;
+  --muted: #c9b8a5;
+  --accent: #f28c28;
+  --accent2: #ffb35a;
+  --border: #3d2f24;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app { padding: 14px; }
+
+.header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #fff4e6;
+}
+
+.sub {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.row + .row {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.label { color: #f3e7d8; font-size: 13px; }
+.muted { color: var(--muted); }
+
+.select {
+  background: #1d1713;
+  color: var(--text);
+  border: 1px solid #5a4332;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  max-width: 180px;
+}
+
+.range { width: 150px; accent-color: var(--accent); }
+
+.toggle {
+  width: 40px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.actions {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.btn {
+  background: var(--accent);
+  color: #2a1605;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--accent2); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #5a4332;
+}
+
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: #7a5a42;
+  background: rgba(255,255,255,0.03);
+}
+
+.status {
+  margin: 10px 2px 0;
+  color: #ead9c4;
+  font-size: 12px;
+}
+
+.hint {
+  margin: 6px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
