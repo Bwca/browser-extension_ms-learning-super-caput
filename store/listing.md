@@ -13,6 +13,7 @@ Copy-ready metadata and answers for the Chrome Web Store Developer Dashboard.
 | **Developer** | _Fill in your publisher name / contact email_ |
 | **Privacy policy URL** | Host `PRIVACY.md` publicly and paste the URL here (e.g. a GitHub blob/Pages link) |
 | **Homepage / support URL** | _Optional: repository URL / issues page_ |
+| **License** | MIT (see `LICENSE`; bundled third-party notices in `THIRD_PARTY_NOTICES.md`) |
 
 ## Detailed description
 
@@ -214,4 +215,4 @@ Raw, uncropped screenshots of every mask are in `screenshots/`. The editable sto
 4. Upload the zip in the Chrome Web Store Developer Dashboard.
 5. Paste the listing fields above, upload the 5 screenshots, icon, and optional promo images.
 6. Fill in the privacy policy URL (hosted `PRIVACY.md`) and complete the Privacy practices tab.
-7. Add a top-level `LICENSE` for the project if you plan to publish the repo publicly.
+7. Confirm `LICENSE` (MIT) is included — it is already packaged in the zip alongside `THIRD_PARTY_NOTICES.md`.

@@ -47,7 +47,7 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 ./scripts/package.sh
 ```
 
-This creates `dist/super-caput-v<version>.zip` containing only the runtime files (`manifest.json`, `content.js`, `content.css`, popup files, `icons/`, and `THIRD_PARTY_NOTICES.md`). Store listing copy, permission justifications, privacy answers, and asset references are in [`store/listing.md`](store/listing.md). The privacy policy is in [`PRIVACY.md`](PRIVACY.md).
+This creates `dist/super-caput-v<version>.zip` containing only the runtime files (`manifest.json`, `content.js`, `content.css`, popup files, `icons/`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`). Store listing copy, permission justifications, privacy answers, and asset references are in [`store/listing.md`](store/listing.md). The privacy policy is in [`PRIVACY.md`](PRIVACY.md).
 
 ## Notes
 
@@ -71,9 +71,14 @@ For quick debugging, paste `pumpkin-console-test.js` (see `junk/pumpkin` shared 
 - `store/` — Chrome Web Store listing copy and store-ready assets (`listing.md`, `icon.svg` / `icon-128.png`, 1280×800 screenshots, promo tile, marquee)
 - `scripts/package.sh` — builds the clean extension zip in `dist/`
 - `PRIVACY.md` — privacy policy
+- `LICENSE` — project MIT License
 - `THIRD_PARTY_NOTICES.md` — third-party license notices (pico.js, pico facefinder cascade)
 
-## Credits / Licensing
+## License
+
+Super Caput is released under the **MIT License**. See [`LICENSE`](LICENSE) for the full text.
+
+### Third-party credits
 
 - **pico.js** (face detector) and the **pico facefinder cascade** are by Nenad Markus and are released under the **MIT License** (Copyright (c) 2013 Nenad Markus).
   - pico.js: https://github.com/nenadmarkus/picojs

@@ -22,6 +22,7 @@ FILES=(
   popup.js
   popup.css
   icons
+  LICENSE
   THIRD_PARTY_NOTICES.md
 )
 
