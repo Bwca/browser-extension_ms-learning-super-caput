@@ -68,7 +68,7 @@ For quick debugging, paste `pumpkin-console-test.js` (see `junk/pumpkin` shared 
 - `upload.html` / `upload.js` — WIP custom image upload page (hidden from the UI for now)
 - `icons/` — extension icons
 - `screenshots/` — raw screenshots of every overlay mask
-- `store/` — Chrome Web Store listing copy and store-ready assets (`listing.md`, `icon.svg` / `icon-128.png`, 1280×800 screenshots, promo tile, marquee)
+- `store/` — Chrome Web Store listing copy (`listing.md`), plain-text store description (`description.txt`), and store-ready assets (`icon.svg` / `icon-128.png`, 1280×800 screenshots, promo tile, marquee)
 - `scripts/package.sh` — builds the clean extension zip in `dist/`
 - `PRIVACY.md` — privacy policy
 - `LICENSE` — project MIT License

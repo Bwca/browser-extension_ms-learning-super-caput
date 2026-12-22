@@ -1,0 +1,31 @@
+Super Caput covers the AI tutor presenter in Microsoft Learn training videos with a playful overlay, so you can stay focused on the lesson.
+
+Some Microsoft Learn training modules feature an on-camera AI-generated tutor. If that presenter is distracting or uncanny to you, Super Caput finds the tutor's face in the Learn video player and keeps a mask over it automatically, in real time, and entirely on your device.
+
+WHY INSTALL SUPER CAPUT
+
+- Stay focused on the training content instead of the presenter. Super Caput hides the tutor's face without changing or downloading the video.
+- Works automatically. The overlay tracks the tutor's face as they move around the video frame, then hides quickly when they leave the shot so it stays out of the way during demos, whiteboards, and screen recordings.
+- Choose from eight masks. Pumpkin, Bucket, Paper bag, Cardboard box, Lamp shade, Metal trash can, Retro CRT TV, and Robot head.
+- Make it behave the way you want. Pick Smooth, Stable, or No movement tracking, adjust how much of the face the mask covers, and tune the scan interval, hide delay, and fade-out speed.
+- Use Manual mode when you want exact placement. Drag the overlay into position and resize it with the mouse wheel; your manual position is saved.
+- Keep your data private. Face detection runs locally in your browser, with no data collection, no analytics, no tracking, and no external network requests.
+
+WHAT IT DOES
+
+Super Caput runs in the Microsoft Learn video player. It locates the video, detects the tutor's face using your browser's built-in FaceDetector API when available, or a small bundled pico.js detector otherwise, and draws the overlay you choose over the face. The selected mask follows the tutor according to your motion style. If detection is unavailable or you want to place the mask yourself, switch to Manual mode and drag the overlay where you want it.
+
+The extension runs only on learn.microsoft.com and the Learn video player iframe at learn-video.azurefd.net. It does not modify the video and does not interact with your Microsoft account.
+
+PRIVACY AND PERMISSIONS
+
+Super Caput requests only the storage permission to save your settings. Site access is limited to the Microsoft Learn pages and Learn video player iframe where the overlay is drawn. Video frames are processed in memory on your device and are never uploaded. All code is included in the extension; no remote code is loaded.
+
+GETTING STARTED
+
+1. Install Super Caput.
+2. Open a Microsoft Learn training module with video, such as a page with ?pivots=video.
+3. Click the Super Caput icon in the toolbar to choose a mask and adjust settings.
+4. Play the video. The overlay will track the tutor when their face appears. Uncheck Enabled in the popup to turn the overlay off.
+
+Super Caput is an independent project and is not affiliated with, endorsed by, or sponsored by Microsoft.
