@@ -18,6 +18,7 @@ const els = {
   recalibrate: document.getElementById('recalibrate'),
   resetManual: document.getElementById('resetManual'),
   status: document.getElementById('status'),
+  // WIP: custom image upload feature hidden for now.
   customRow: document.getElementById('customRow'),
   customPreview: document.getElementById('customPreview'),
   openUpload: document.getElementById('openUpload'),
@@ -60,13 +61,16 @@ function render() {
   els.overlay.value = settings.overlay || 'pumpkin';
   els.motion.value = (settings.motion === 'stable' || settings.motion === 'none') ? settings.motion : 'smooth';
   const isCustom = settings.overlay === 'custom';
-  els.customRow.style.display = isCustom ? 'flex' : 'none';
-  if (customImageData) {
-    els.customPreview.src = customImageData;
-    els.customPreview.classList.add('has-image');
-  } else {
-    els.customPreview.removeAttribute('src');
-    els.customPreview.classList.remove('has-image');
+  // WIP: custom image upload UI hidden for now.
+  if (els.customRow) els.customRow.style.display = isCustom ? 'flex' : 'none';
+  if (els.customPreview) {
+    if (customImageData) {
+      els.customPreview.src = customImageData;
+      els.customPreview.classList.add('has-image');
+    } else {
+      els.customPreview.removeAttribute('src');
+      els.customPreview.classList.remove('has-image');
+    }
   }
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
@@ -96,6 +100,7 @@ els.overlay.addEventListener('change', async () => {
   const overlay = els.overlay.value;
   // Solid overlays look better without wobble.
   let motion = settings.motion;
+  // WIP: 'custom' overlay option hidden in UI for now.
   if ((overlay === 'bucket' || overlay === 'bag' || overlay === 'custom') && settings.motion === 'smooth') motion = 'stable';
   if (overlay === 'pumpkin' && settings.motion === 'stable') motion = 'smooth';
   await save({ overlay, motion });
@@ -112,16 +117,21 @@ els.padding.addEventListener('input', () => {
 els.recalibrate.addEventListener('click', () => save({ recalibrateAt: Date.now() }));
 els.resetManual.addEventListener('click', () => save({ manual: { ...DEFAULTS.manual } }));
 
-els.openUpload.addEventListener('click', () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL('upload.html') });
-});
+// WIP: custom image upload feature hidden for now (resume later).
+if (els.openUpload) {
+  els.openUpload.addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('upload.html') });
+  });
+}
 
-els.clearCustom.addEventListener('click', async () => {
-  customImageData = '';
-  await chrome.storage.local.remove('phCustomImage');
-  await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: '' });
-  render();
-});
+if (els.clearCustom) {
+  els.clearCustom.addEventListener('click', async () => {
+    customImageData = '';
+    await chrome.storage.local.remove('phCustomImage');
+    await sendToActiveTab({ type: 'PH_COMMAND', command: 'setCustomImage', value: '' });
+    render();
+  });
+}
 
 load().catch((err) => {
   els.status.textContent = 'Could not load settings.';

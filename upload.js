@@ -1,3 +1,4 @@
+// WIP: Custom image upload feature is hidden/paused for now. Resume later.
 const DEFAULTS = {
   enabled: true,
   mode: 'auto',

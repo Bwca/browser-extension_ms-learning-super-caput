@@ -102,6 +102,7 @@
       </g></svg>`
   };
 
+  // WIP: custom image overlay support (UI hidden for now).
   function getOverlayKey() {
     if (state.settings.overlay === 'custom') return state.customImage ? 'custom' : 'pumpkin';
     return OVERLAYS[state.settings.overlay] ? state.settings.overlay : 'pumpkin';
@@ -449,6 +450,7 @@ pico.instantiate_detection_memory = function(size)
     }
   }
 
+  // WIP: custom image overlay feature (hidden in UI for now; resume later).
   async function loadCustomImage() {
     try {
       const stored = await chrome.storage.local.get('phCustomImage');
@@ -772,6 +774,7 @@ pico.instantiate_detection_memory = function(size)
     if (cmd === 'setMode') { state.settings.mode = message.value === 'manual' ? 'manual' : 'auto'; applyMode(); saveManualPosition(); sendResponse({ ok: true, mode: state.settings.mode, detectorAvailable: state.detectorReady }); return; }
     if (cmd === 'setPadding') { state.settings.padding = clamp(Number(message.value) || 0, 0, 1.5); saveManualPosition(); sendResponse({ ok: true, padding: state.settings.padding }); return; }
     if (cmd === 'recalibrate') { state.target = null; state.current = null; state.lastFaceSeenAt = 0; state.noFaceHintShown = false; state.startedAt = performance.now(); showBadge('Pumpkin Head: recalibrating...'); sendResponse({ ok: true }); return; }
+    // WIP: custom image overlay feature hidden in UI for now.
     if (cmd === 'setCustomImage') {
       state.customImage = typeof message.value === 'string' ? message.value : '';
       const pumpkin = document.getElementById('ph-pumpkin');
