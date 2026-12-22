@@ -52,28 +52,23 @@
           <stop offset="35%" stop-color="#cfcfcf"/>
           <stop offset="100%" stop-color="#7a7a7a"/>
         </linearGradient>
-        <linearGradient id="ph-brim" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#a0a0a0"/>
-          <stop offset="100%" stop-color="#6a6a6a"/>
-        </linearGradient>
       </defs>
       <!-- solid bucket body (upside down on head: closed bottom on top) -->
-      <path d="M58 34 C60 18, 140 18, 142 34 L160 168 C160 182, 40 182, 40 168 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
+      <path d="M58 36 C60 20, 140 20, 142 36 L162 170 C140 190, 60 190, 38 170 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
       <!-- closed bottom (top of bucket, sitting on head) -->
-      <ellipse cx="100" cy="34" rx="42" ry="11" fill="#b0b0b0" stroke="#777" stroke-width="2"/>
-      <ellipse cx="100" cy="32" rx="30" ry="6" fill="none" stroke="#d8d8d8" stroke-width="1.5" opacity="0.6"/>
+      <ellipse cx="100" cy="36" rx="42" ry="11" fill="#b0b0b0" stroke="#777" stroke-width="2"/>
+      <ellipse cx="100" cy="34" rx="30" ry="6" fill="none" stroke="#d8d8d8" stroke-width="1.5" opacity="0.6"/>
       <!-- ridges -->
-      <path d="M50 72 C70 76, 130 76, 150 72" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
-      <path d="M45 108 C70 112, 130 112, 155 108" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
-      <path d="M42 142 C70 146, 130 146, 158 142" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
+      <path d="M52 74 C72 79, 128 79, 148 74" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
+      <path d="M46 112 C72 118, 128 118, 154 112" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
+      <path d="M42 148 C72 154, 128 154, 158 148" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
       <!-- shine -->
-      <path d="M72 48 L62 152" stroke="#efefef" stroke-width="6" stroke-linecap="round" opacity="0.30"/>
-      <!-- rim band at bottom (wraps around head, no hollow interior shown) -->
-      <path d="M40 162 C40 150, 160 150, 160 162 C160 184, 40 184, 40 162 Z" fill="url(#ph-brim)" stroke="#5f5f5f" stroke-width="2.5"/>
-      <path d="M44 164 C60 172, 140 172, 156 164" fill="none" stroke="#8f8f8f" stroke-width="1.5" opacity="0.7"/>
-      <!-- small handle nub on side (not a big hanging loop) -->
-      <path d="M38 130 C28 130, 28 150, 40 154" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
-      <path d="M162 130 C172 130, 172 150, 160 154" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+      <path d="M72 50 L60 156" stroke="#efefef" stroke-width="6" stroke-linecap="round" opacity="0.30"/>
+      <!-- subtle bottom edge shadow (no ring/hole) -->
+      <path d="M44 168 C70 184, 130 184, 156 168" fill="none" stroke="#5f5f5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+      <!-- small handle nubs on sides -->
+      <path d="M40 126 C28 128, 28 150, 42 156" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160 126 C172 128, 172 150, 158 156" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
     </svg>`,
     bag: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
@@ -82,28 +77,23 @@
           <stop offset="0%" stop-color="#cfa05a"/>
           <stop offset="100%" stop-color="#e6c98f"/>
         </linearGradient>
-        <linearGradient id="ph-p2" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#d8b57a"/>
-          <stop offset="100%" stop-color="#c89a5a"/>
-        </linearGradient>
       </defs>
       <!-- solid paper bag body (upside down on head: closed bottom on top) -->
-      <path d="M38 38 C38 24, 162 24, 162 38 L156 168 C156 182, 44 182, 44 168 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
+      <path d="M40 40 C40 24, 160 24, 160 40 L158 172 C135 192, 65 192, 42 172 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
       <!-- closed bottom (top, sitting on head) -->
-      <path d="M44 42 C70 30, 130 30, 156 42" fill="none" stroke="#b48754" stroke-width="2" opacity="0.7"/>
-      <path d="M56 50 C80 42, 120 42, 144 50" fill="none" stroke="#d8be8a" stroke-width="1.5" opacity="0.6"/>
+      <path d="M46 44 C72 32, 128 32, 154 44" fill="none" stroke="#b48754" stroke-width="2" opacity="0.7"/>
+      <path d="M58 52 C82 44, 118 44, 142 52" fill="none" stroke="#d8be8a" stroke-width="1.5" opacity="0.6"/>
       <!-- creases -->
-      <path d="M78 48 L74 160" stroke="#b48754" stroke-width="2" opacity="0.35"/>
-      <path d="M122 48 L126 160" stroke="#b48754" stroke-width="2" opacity="0.35"/>
-      <path d="M100 46 L100 162" stroke="#b48754" stroke-width="1.5" opacity="0.25"/>
+      <path d="M78 50 L74 164" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <path d="M122 50 L126 164" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <path d="M100 48 L100 168" stroke="#b48754" stroke-width="1.5" opacity="0.25"/>
       <!-- eye holes -->
-      <ellipse cx="78" cy="98" rx="15" ry="11" fill="#2b1a0e"/>
-      <ellipse cx="122" cy="98" rx="15" ry="11" fill="#2b1a0e"/>
+      <ellipse cx="78" cy="100" rx="15" ry="11" fill="#2b1a0e"/>
+      <ellipse cx="122" cy="100" rx="15" ry="11" fill="#2b1a0e"/>
       <!-- mouth -->
-      <path d="M86 136 C96 128, 104 128, 114 136" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
-      <!-- folded rim at bottom (wraps around head, no hollow interior shown) -->
-      <path d="M44 162 C44 150, 156 150, 156 162 L152 184 C152 192, 48 192, 48 184 Z" fill="url(#ph-p2)" stroke="#9a6f3a" stroke-width="2.5"/>
-      <path d="M50 166 C75 174, 125 174, 150 166" fill="none" stroke="#a97845" stroke-width="1.5" opacity="0.7"/>
+      <path d="M86 138 C96 130, 104 130, 114 138" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+      <!-- subtle bottom edge shadow (no ring/hole) -->
+      <path d="M46 170 C72 188, 128 188, 154 170" fill="none" stroke="#8a6235" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
     </svg>`
   };
 
