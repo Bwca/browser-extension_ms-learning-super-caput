@@ -17,10 +17,15 @@ const els = {
   paddingValue: document.getElementById('paddingValue'),
   recalibrate: document.getElementById('recalibrate'),
   resetManual: document.getElementById('resetManual'),
-  status: document.getElementById('status')
+  status: document.getElementById('status'),
+  customRow: document.getElementById('customRow'),
+  customImage: document.getElementById('customImage'),
+  customPreview: document.getElementById('customPreview'),
+  clearCustom: document.getElementById('clearCustom')
 };
 
 let settings = { ...DEFAULTS, manual: { ...DEFAULTS.manual } };
+let customImageData = '';
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -28,9 +33,11 @@ function clamp(v, min, max) {
 
 async function load() {
   const stored = await chrome.storage.sync.get('phSettings');
+  const local = await chrome.storage.local.get('phCustomImage');
+  customImageData = (local && local.phCustomImage) || '';
   settings = { ...DEFAULTS, ...(stored.phSettings || {}), manual: { ...DEFAULTS.manual, ...((stored.phSettings || {}).manual || {}) } };
   if (Number(settings.padding) < 0.8) settings.padding = DEFAULTS.padding;
-  if (! (stored.phSettings || {}).motion && (settings.overlay === 'bucket' || settings.overlay === 'bag')) {
+  if (! (stored.phSettings || {}).motion && (settings.overlay === 'bucket' || settings.overlay === 'bag' || settings.overlay === 'custom')) {
     settings.motion = 'stable';
   }
   render();
@@ -41,14 +48,24 @@ function render() {
   els.mode.value = settings.mode === 'manual' ? 'manual' : 'auto';
   els.overlay.value = settings.overlay || 'pumpkin';
   els.motion.value = (settings.motion === 'stable' || settings.motion === 'none') ? settings.motion : 'smooth';
+  const isCustom = settings.overlay === 'custom';
+  els.customRow.style.display = isCustom ? 'flex' : 'none';
+  if (customImageData) {
+    els.customPreview.src = customImageData;
+    els.customPreview.classList.add('has-image');
+  } else {
+    els.customPreview.removeAttribute('src');
+    els.customPreview.classList.remove('has-image');
+  }
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
-  const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag' }[settings.overlay] || 'Pumpkin';
+  const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag', custom: 'Custom image' }[settings.overlay] || 'Pumpkin';
+  const customNote = (settings.overlay === 'custom' && !customImageData) ? ' (upload an image)' : '';
   els.status.textContent = settings.enabled
     ? (settings.mode === 'auto'
-      ? `Auto mode: ${name} tracking faces on video pages.`
-      : `Manual mode: drag/resize the ${name.toLowerCase()} on the video.`)
+      ? `Auto mode: ${name.toLowerCase()} tracking faces on video pages.${customNote}`
+      : `Manual mode: drag/resize the ${name.toLowerCase()} on the video.${customNote}`)
     : 'Pumpkin Head is off.';
 }
 
@@ -68,7 +85,7 @@ els.overlay.addEventListener('change', () => {
   const overlay = els.overlay.value;
   // Solid overlays look better without wobble.
   let motion = settings.motion;
-  if ((overlay === 'bucket' || overlay === 'bag') && settings.motion === 'smooth') motion = 'stable';
+  if ((overlay === 'bucket' || overlay === 'bag' || overlay === 'custom') && settings.motion === 'smooth') motion = 'stable';
   if (overlay === 'pumpkin' && settings.motion === 'stable') motion = 'smooth';
   save({ overlay, motion });
 });
@@ -79,6 +96,55 @@ els.padding.addEventListener('input', () => {
 });
 els.recalibrate.addEventListener('click', () => save({ recalibrateAt: Date.now() }));
 els.resetManual.addEventListener('click', () => save({ manual: { ...DEFAULTS.manual } }));
+
+function readImageAsDataUrl(file, maxSize) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Could not load image.'));
+      img.onload = () => {
+        let w = img.width || 1;
+        let h = img.height || 1;
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+els.customImage.addEventListener('change', async () => {
+  const file = els.customImage.files && els.customImage.files[0];
+  if (!file) return;
+  try {
+    customImageData = await readImageAsDataUrl(file, 512);
+    await chrome.storage.local.set({ phCustomImage: customImageData });
+    els.status.textContent = 'Custom image saved.';
+    render();
+  } catch (err) {
+    console.error(err);
+    els.status.textContent = 'Could not load that image.';
+  } finally {
+    els.customImage.value = '';
+  }
+});
+
+els.clearCustom.addEventListener('click', async () => {
+  customImageData = '';
+  await chrome.storage.local.remove('phCustomImage');
+  render();
+});
 
 load().catch((err) => {
   els.status.textContent = 'Could not load settings.';

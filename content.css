@@ -64,3 +64,13 @@
 #ph-badge.ph-visible {
   opacity: 1;
 }
+
+#ph-pumpkin .ph-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

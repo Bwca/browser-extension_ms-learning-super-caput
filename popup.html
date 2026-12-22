@@ -52,8 +52,21 @@
             <option value="pumpkin">Pumpkin</option>
             <option value="bucket">Bucket</option>
             <option value="bag">Paper bag</option>
+            <option value="custom">Custom image</option>
           </select>
         </label>
+
+        <div id="customRow" class="row custom-row" style="display:none">
+          <span class="label">Custom image</span>
+          <div class="custom-controls">
+            <img id="customPreview" class="custom-preview" alt="" />
+            <label class="btn btn-secondary file-btn">
+              Upload
+              <input id="customImage" type="file" accept="image/*" class="file-input" />
+            </label>
+            <button id="clearCustom" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
 
         <label class="row">
           <span class="label">Motion</span>

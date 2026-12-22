@@ -102,13 +102,22 @@
       </g></svg>`
   };
 
-  function getOverlaySvg() {
-    const key = (state.settings && state.settings.overlay) || 'pumpkin';
-    return OVERLAYS[key] || OVERLAYS.pumpkin;
+  function getOverlayKey() {
+    if (state.settings.overlay === 'custom') return state.customImage ? 'custom' : 'pumpkin';
+    return OVERLAYS[state.settings.overlay] ? state.settings.overlay : 'pumpkin';
+  }
+
+  function getOverlayMarkup() {
+    if (state.settings.overlay === 'custom' && state.customImage) {
+      return `<img class="ph-custom-img" src="${state.customImage}" alt="" draggable="false" />`;
+    }
+    const choice = OVERLAYS[state.settings.overlay] ? state.settings.overlay : 'pumpkin';
+    return OVERLAYS[choice];
   }
 
   const state = {
     settings: { ...DEFAULTS, manual: { ...DEFAULTS.manual } },
+    customImage: '',
     video: null,
     detectorReady: false,
     detecting: false,
@@ -432,23 +441,39 @@ pico.instantiate_detection_memory = function(size)
       // Migrate too-small padding from older versions.
       if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
       // Solid overlays default to stable motion unless explicitly set.
-      if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag')) {
+      if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
         state.settings.motion = 'stable';
       }
     } catch (e) {
       state.settings = { ...DEFAULTS, manual: { ...DEFAULTS.manual } };
     }
   }
+
+  async function loadCustomImage() {
+    try {
+      const stored = await chrome.storage.local.get('phCustomImage');
+      state.customImage = (stored && stored.phCustomImage) || '';
+    } catch (e) {
+      state.customImage = '';
+    }
+  }
   function saveManualPosition() {
     try { chrome.storage.sync.set({ phSettings: state.settings }); } catch (e) {}
   }
   function onSettingsChanged(changes, area) {
+    if (area === 'local' && Object.prototype.hasOwnProperty.call(changes, 'phCustomImage')) {
+      state.customImage = (changes.phCustomImage.newValue) || '';
+      const pumpkin = document.getElementById('ph-pumpkin');
+      if (pumpkin) { pumpkin.dataset.overlay = ''; pumpkin.dataset.customSrc = ''; }
+      ensureOverlay();
+      return;
+    }
     if (area !== 'sync' || !changes.phSettings) return;
     const s = changes.phSettings.newValue || {};
     const prevRecal = (state.settings && state.settings.recalibrateAt) || 0;
     state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
     if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
-    if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag')) {
+    if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
       state.settings.motion = 'stable';
     }
     applyMode();
@@ -469,19 +494,20 @@ pico.instantiate_detection_memory = function(size)
       document.documentElement.appendChild(root);
     }
     let pumpkin = document.getElementById('ph-pumpkin');
+    const key = getOverlayKey();
+    const customSrc = (state.settings.overlay === 'custom' && state.customImage) ? state.customImage : '';
     if (!pumpkin) {
       pumpkin = document.createElement('div');
       pumpkin.id = 'ph-pumpkin';
-      pumpkin.dataset.overlay = (state.settings && state.settings.overlay) || 'pumpkin';
-      pumpkin.innerHTML = getOverlaySvg();
+      pumpkin.dataset.overlay = key;
+      pumpkin.dataset.customSrc = customSrc;
+      pumpkin.innerHTML = getOverlayMarkup();
       root.appendChild(pumpkin);
       attachManualHandlers(pumpkin);
-    } else {
-      const desired = getOverlaySvg();
-      if (pumpkin.dataset.overlay !== ((state.settings && state.settings.overlay) || 'pumpkin')) {
-        pumpkin.innerHTML = desired;
-        pumpkin.dataset.overlay = (state.settings && state.settings.overlay) || 'pumpkin';
-      }
+    } else if (pumpkin.dataset.overlay !== key || (key === 'custom' && pumpkin.dataset.customSrc !== customSrc)) {
+      pumpkin.innerHTML = getOverlayMarkup();
+      pumpkin.dataset.overlay = key;
+      pumpkin.dataset.customSrc = customSrc;
     }
     return pumpkin;
   }
@@ -712,6 +738,7 @@ pico.instantiate_detection_memory = function(size)
   async function init() {
     log('Script loaded.', { url: location.href, readyState: document.readyState });
     await loadSettings();
+    await loadCustomImage();
     ensureOverlay();
     applyMode();
     try { chrome.runtime.onMessage.addListener(onMessage); } catch (e) {}

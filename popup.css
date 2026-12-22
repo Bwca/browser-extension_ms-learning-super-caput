@@ -132,3 +132,16 @@ h1 {
   color: var(--muted);
   font-size: 11px;
 }
+
+.custom-row { align-items: flex-start; }
+.custom-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.custom-preview {
+  width: 36px; height: 36px; object-fit: contain; border-radius: 6px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  display: none;
+}
+.custom-preview.has-image { display: block; }
+.file-btn { position: relative; overflow: hidden; cursor: pointer; }
+.file-input {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
