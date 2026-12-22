@@ -17,6 +17,7 @@ rm -f "$OUT"
 FILES=(
   manifest.json
   content.js
+  fullscreen-hook.js
   content.css
   popup.html
   popup.js

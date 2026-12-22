@@ -47,7 +47,7 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 ./scripts/package.sh
 ```
 
-This creates `dist/super-caput-v<version>.zip` containing only the runtime files (`manifest.json`, `content.js`, `content.css`, popup files, `icons/`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`). Store listing copy, permission justifications, privacy answers, and asset references are in [`store/listing.md`](store/listing.md). The privacy policy is in [`PRIVACY.md`](PRIVACY.md).
+This creates `dist/super-caput-v<version>.zip` containing only the runtime files (`manifest.json`, `content.js`, `fullscreen-hook.js`, `content.css`, popup files, `icons/`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`). Store listing copy, permission justifications, privacy answers, and asset references are in [`store/listing.md`](store/listing.md). The privacy policy is in [`PRIVACY.md`](PRIVACY.md).
 
 ## Notes
 
@@ -64,6 +64,7 @@ For quick debugging, paste `pumpkin-console-test.js` (see `junk/pumpkin` shared 
 
 - `manifest.json` — MV3 extension manifest
 - `content.js` / `content.css` — injected into Learn pages/video iframe; finds the `<video>`, runs face detection, draws the overlay
+- `fullscreen-hook.js` — tiny main-world hook that redirects bare-`<video>` fullscreen requests to the player container so the overlay stays visible in fullscreen
 - `popup.html` / `popup.js` / `popup.css` — extension popup (toggle/mode/overlay/motion/detection speed/padding)
 - `upload.html` / `upload.js` — WIP custom image upload page (hidden from the UI for now)
 - `icons/` — extension icons

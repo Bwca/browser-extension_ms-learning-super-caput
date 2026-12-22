@@ -338,7 +338,8 @@
     raf: 0,
     observer: null,
     badgeTimer: 0,
-    manualDrag: null
+    manualDrag: null,
+    videoGeomKey: ''
   };
 
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -362,7 +363,7 @@
     // Fullscreen elements live in the browser's top layer: siblings outside the
     // fullscreen element are not painted. Host our UI inside it when possible.
     const fs = document.fullscreenElement || document.webkitFullscreenElement || null;
-    if (fs && fs !== document.documentElement && fs.tagName !== 'VIDEO') return fs;
+    if (fs && fs.tagName !== 'VIDEO') return fs;
     return document.documentElement;
   }
 
@@ -970,6 +971,19 @@ pico.instantiate_detection_memory = function(size)
     ensureOverlay();
     applyMode();
 
+    // Layout changes (fullscreen toggles, iframe resizes, CSS-based players)
+    // change the video rect without necessarily firing fullscreenchange here.
+    // Recompute placement immediately so the overlay never keeps old-screen
+    // coordinates or dimensions, especially in "No movement" mode.
+    const vrNow = getVideoContentRect(video);
+    const geomKey = `${Math.round(vrNow.left)},${Math.round(vrNow.top)},${Math.round(vrNow.width)},${Math.round(vrNow.height)}`;
+    if (state.videoGeomKey && geomKey !== state.videoGeomKey) {
+      state.target = null;
+      state.current = null;
+      state.lastDetectionAt = 0;
+    }
+    state.videoGeomKey = geomKey;
+
     if (isAutoMode()) {
       const scanIntervalMs = numSetting(state.settings.scanIntervalMs, DEFAULTS.scanIntervalMs, 60, 500);
       const hideDelayMs = Math.max(
@@ -1083,12 +1097,30 @@ pico.instantiate_detection_memory = function(size)
     }
   }
 
+  function redirectVideoFullscreen() {
+    // Fallback if the player requested fullscreen on the bare <video> before
+    // our main-world hook was active: promote its container instead so the
+    // overlay can be mounted inside the fullscreen element.
+    const fs = document.fullscreenElement || document.webkitFullscreenElement || null;
+    if (!fs || fs.tagName !== 'VIDEO') return;
+    const container = (fs.closest && fs.closest('.shaka-video-container, #video-container')) || fs.parentElement;
+    if (!container || container === fs) return;
+    const req = container.requestFullscreen || container.webkitRequestFullscreen;
+    if (typeof req !== 'function') return;
+    try {
+      const result = req.call(container);
+      if (result && typeof result.catch === 'function') result.catch(() => {});
+    } catch (e) {}
+  }
+
   function onFullscreenChange() {
     // The video rect changes between normal and fullscreen layout. Clear the
     // placement so the next detection computes fresh coordinates (important
     // for "No movement" mode) and re-mount the overlay in the fullscreen layer.
+    redirectVideoFullscreen();
     state.target = null;
     state.current = null;
+    state.videoGeomKey = '';
     state.lastDetectionAt = 0;
     ensureOverlay();
   }
