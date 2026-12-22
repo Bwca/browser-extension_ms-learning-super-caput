@@ -5,7 +5,7 @@
     enabled: true,
     mode: 'auto', // 'auto' | 'manual'
     overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
-    padding: 0.35,
+    padding: 0.9,
     manual: { x: 0.72, y: 0.58, size: 0.28 } // relative to video content rect
   };
 
@@ -48,47 +48,52 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
       <defs>
         <linearGradient id="ph-b" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#d9d9d9"/>
-          <stop offset="50%" stop-color="#9a9a9a"/>
-          <stop offset="100%" stop-color="#6f6f6f"/>
+          <stop offset="0%" stop-color="#7a7a7a"/>
+          <stop offset="45%" stop-color="#b8b8b8"/>
+          <stop offset="100%" stop-color="#8a8a8a"/>
         </linearGradient>
       </defs>
-      <!-- handle -->
-      <path d="M55 55 C55 10, 145 10, 145 55" fill="none" stroke="#7a7a7a" stroke-width="8" stroke-linecap="round"/>
-      <path d="M55 55 C55 14, 145 14, 145 55" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
-      <!-- rim -->
-      <ellipse cx="100" cy="58" rx="62" ry="14" fill="#b5b5b5" stroke="#6e6e6e" stroke-width="3"/>
-      <!-- body -->
-      <path d="M42 62 L60 190 C62 200, 138 200, 140 190 L158 62 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
+      <!-- bucket body (upside down: closed bottom on top, opening at bottom) -->
+      <path d="M60 30 C62 20, 138 20, 140 30 L158 155 L42 155 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
+      <!-- bottom of bucket (now on top) -->
+      <ellipse cx="100" cy="30" rx="40" ry="10" fill="#a8a8a8" stroke="#777" stroke-width="2"/>
       <!-- ridges -->
-      <path d="M58 95 L142 95" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
-      <path d="M60 130 L140 130" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
-      <path d="M62 165 L138 165" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
+      <path d="M52 70 L148 70" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
+      <path d="M48 105 L152 105" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
+      <path d="M45 135 L155 135" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
       <!-- shine -->
-      <path d="M70 75 L78 175" stroke="#ececec" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <path d="M72 45 L62 140" stroke="#ececec" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <!-- rim (opening, facing down over the head) -->
+      <ellipse cx="100" cy="156" rx="60" ry="14" fill="#bdbdbd" stroke="#6e6e6e" stroke-width="3"/>
+      <ellipse cx="100" cy="156" rx="52" ry="9" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+      <!-- handle hanging down -->
+      <path d="M58 162 C58 205, 142 205, 142 162" fill="none" stroke="#7a7a7a" stroke-width="8" stroke-linecap="round"/>
+      <path d="M58 162 C58 200, 142 200, 142 162" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
     </svg>`,
     bag: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
       <defs>
         <linearGradient id="ph-p" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#e2c48f"/>
-          <stop offset="100%" stop-color="#c79a5a"/>
+          <stop offset="0%" stop-color="#c79a5a"/>
+          <stop offset="100%" stop-color="#e2c48f"/>
         </linearGradient>
       </defs>
-      <!-- bag body -->
-      <path d="M45 55 L35 190 C35 200, 165 200, 165 190 L155 55 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
-      <!-- fold top -->
-      <path d="M40 55 L160 55 L155 78 L45 78 Z" fill="#d8b57a" stroke="#9a6f3a" stroke-width="3"/>
-      <path d="M45 78 L155 78" stroke="#8a6235" stroke-width="2" opacity="0.6"/>
+      <!-- bag body (upside down: closed bottom on top, opening at bottom) -->
+      <path d="M35 35 C35 25, 165 25, 165 35 L155 160 L45 160 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
+      <!-- closed bottom (now on top) -->
+      <path d="M40 38 C70 28, 130 28, 160 38" fill="none" stroke="#b48754" stroke-width="2" opacity="0.6"/>
       <!-- creases -->
-      <path d="M80 80 L74 185" stroke="#b48754" stroke-width="2" opacity="0.5"/>
-      <path d="M120 80 L126 185" stroke="#b48754" stroke-width="2" opacity="0.5"/>
-      <path d="M100 80 L100 188" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <path d="M80 40 L74 150" stroke="#b48754" stroke-width="2" opacity="0.45"/>
+      <path d="M120 40 L126 150" stroke="#b48754" stroke-width="2" opacity="0.45"/>
+      <path d="M100 38 L100 152" stroke="#b48754" stroke-width="2" opacity="0.3"/>
       <!-- eye holes -->
-      <ellipse cx="78" cy="125" rx="14" ry="10" fill="#2b1a0e"/>
-      <ellipse cx="122" cy="125" rx="14" ry="10" fill="#2b1a0e"/>
-      <!-- mouth -->
-      <path d="M82 158 C95 170, 105 170, 118 158" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="78" cy="95" rx="14" ry="10" fill="#2b1a0e"/>
+      <ellipse cx="122" cy="95" rx="14" ry="10" fill="#2b1a0e"/>
+      <!-- mouth (small worried line) -->
+      <path d="M85 132 C95 124, 105 124, 115 132" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+      <!-- fold/opening at bottom (over the head) -->
+      <path d="M40 160 L160 160 L155 185 L45 185 Z" fill="#d8b57a" stroke="#9a6f3a" stroke-width="3"/>
+      <path d="M45 160 L155 160" stroke="#8a6235" stroke-width="2" opacity="0.6"/>
     </svg>`
   };
 
@@ -526,10 +531,12 @@ pico.instantiate_detection_memory = function(size)
     const faceCy = vr.top + (bbox.y + bbox.height / 2) * scaleY;
     const faceW = bbox.width * scaleX;
     const faceH = bbox.height * scaleY;
-    const pad = 1 + clamp(Number(state.settings.padding) || 0, 0, 1.5);
-    const size = clamp(Math.max(faceW, faceH) * pad, 40, Math.max(vr.width, vr.height) * 0.8);
+    const pad = 1 + clamp(Number(state.settings.padding) || 0, 0, 2.5);
+    // Face box is smaller than the full head; scale up generously.
+    const size = clamp(Math.max(faceW, faceH) * pad, 40, Math.max(vr.width, vr.height) * 1.2);
     const x = faceCx - size / 2;
-    const y = faceCy - size / 2 - size * 0.05;
+    // Shift up so overlay covers forehead/top of head, not just the face.
+    const y = faceCy - size / 2 - size * 0.18;
     return { x, y, size };
   }
 
