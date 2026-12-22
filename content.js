@@ -48,52 +48,62 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
       <defs>
         <linearGradient id="ph-b" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#7a7a7a"/>
-          <stop offset="45%" stop-color="#b8b8b8"/>
-          <stop offset="100%" stop-color="#8a8a8a"/>
+          <stop offset="0%" stop-color="#8a8a8a"/>
+          <stop offset="35%" stop-color="#cfcfcf"/>
+          <stop offset="100%" stop-color="#7a7a7a"/>
+        </linearGradient>
+        <linearGradient id="ph-brim" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#a0a0a0"/>
+          <stop offset="100%" stop-color="#6a6a6a"/>
         </linearGradient>
       </defs>
-      <!-- bucket body (upside down: closed bottom on top, opening at bottom) -->
-      <path d="M60 30 C62 20, 138 20, 140 30 L158 155 L42 155 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
-      <!-- bottom of bucket (now on top) -->
-      <ellipse cx="100" cy="30" rx="40" ry="10" fill="#a8a8a8" stroke="#777" stroke-width="2"/>
+      <!-- solid bucket body (upside down on head: closed bottom on top) -->
+      <path d="M58 34 C60 18, 140 18, 142 34 L160 168 C160 182, 40 182, 40 168 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
+      <!-- closed bottom (top of bucket, sitting on head) -->
+      <ellipse cx="100" cy="34" rx="42" ry="11" fill="#b0b0b0" stroke="#777" stroke-width="2"/>
+      <ellipse cx="100" cy="32" rx="30" ry="6" fill="none" stroke="#d8d8d8" stroke-width="1.5" opacity="0.6"/>
       <!-- ridges -->
-      <path d="M52 70 L148 70" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
-      <path d="M48 105 L152 105" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
-      <path d="M45 135 L155 135" stroke="#7d7d7d" stroke-width="2" opacity="0.6"/>
+      <path d="M50 72 C70 76, 130 76, 150 72" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
+      <path d="M45 108 C70 112, 130 112, 155 108" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
+      <path d="M42 142 C70 146, 130 146, 158 142" fill="none" stroke="#7d7d7d" stroke-width="2" opacity="0.55"/>
       <!-- shine -->
-      <path d="M72 45 L62 140" stroke="#ececec" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
-      <!-- rim (opening, facing down over the head) -->
-      <ellipse cx="100" cy="156" rx="60" ry="14" fill="#bdbdbd" stroke="#6e6e6e" stroke-width="3"/>
-      <ellipse cx="100" cy="156" rx="52" ry="9" fill="none" stroke="#8a8a8a" stroke-width="2"/>
-      <!-- handle hanging down -->
-      <path d="M58 162 C58 205, 142 205, 142 162" fill="none" stroke="#7a7a7a" stroke-width="8" stroke-linecap="round"/>
-      <path d="M58 162 C58 200, 142 200, 142 162" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
+      <path d="M72 48 L62 152" stroke="#efefef" stroke-width="6" stroke-linecap="round" opacity="0.30"/>
+      <!-- rim band at bottom (wraps around head, no hollow interior shown) -->
+      <path d="M40 162 C40 150, 160 150, 160 162 C160 184, 40 184, 40 162 Z" fill="url(#ph-brim)" stroke="#5f5f5f" stroke-width="2.5"/>
+      <path d="M44 164 C60 172, 140 172, 156 164" fill="none" stroke="#8f8f8f" stroke-width="1.5" opacity="0.7"/>
+      <!-- small handle nub on side (not a big hanging loop) -->
+      <path d="M38 130 C28 130, 28 150, 40 154" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+      <path d="M162 130 C172 130, 172 150, 160 154" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
     </svg>`,
     bag: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
       <defs>
         <linearGradient id="ph-p" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="#c79a5a"/>
-          <stop offset="100%" stop-color="#e2c48f"/>
+          <stop offset="0%" stop-color="#cfa05a"/>
+          <stop offset="100%" stop-color="#e6c98f"/>
+        </linearGradient>
+        <linearGradient id="ph-p2" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#d8b57a"/>
+          <stop offset="100%" stop-color="#c89a5a"/>
         </linearGradient>
       </defs>
-      <!-- bag body (upside down: closed bottom on top, opening at bottom) -->
-      <path d="M35 35 C35 25, 165 25, 165 35 L155 160 L45 160 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
-      <!-- closed bottom (now on top) -->
-      <path d="M40 38 C70 28, 130 28, 160 38" fill="none" stroke="#b48754" stroke-width="2" opacity="0.6"/>
+      <!-- solid paper bag body (upside down on head: closed bottom on top) -->
+      <path d="M38 38 C38 24, 162 24, 162 38 L156 168 C156 182, 44 182, 44 168 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
+      <!-- closed bottom (top, sitting on head) -->
+      <path d="M44 42 C70 30, 130 30, 156 42" fill="none" stroke="#b48754" stroke-width="2" opacity="0.7"/>
+      <path d="M56 50 C80 42, 120 42, 144 50" fill="none" stroke="#d8be8a" stroke-width="1.5" opacity="0.6"/>
       <!-- creases -->
-      <path d="M80 40 L74 150" stroke="#b48754" stroke-width="2" opacity="0.45"/>
-      <path d="M120 40 L126 150" stroke="#b48754" stroke-width="2" opacity="0.45"/>
-      <path d="M100 38 L100 152" stroke="#b48754" stroke-width="2" opacity="0.3"/>
+      <path d="M78 48 L74 160" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <path d="M122 48 L126 160" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <path d="M100 46 L100 162" stroke="#b48754" stroke-width="1.5" opacity="0.25"/>
       <!-- eye holes -->
-      <ellipse cx="78" cy="95" rx="14" ry="10" fill="#2b1a0e"/>
-      <ellipse cx="122" cy="95" rx="14" ry="10" fill="#2b1a0e"/>
-      <!-- mouth (small worried line) -->
-      <path d="M85 132 C95 124, 105 124, 115 132" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
-      <!-- fold/opening at bottom (over the head) -->
-      <path d="M40 160 L160 160 L155 185 L45 185 Z" fill="#d8b57a" stroke="#9a6f3a" stroke-width="3"/>
-      <path d="M45 160 L155 160" stroke="#8a6235" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="78" cy="98" rx="15" ry="11" fill="#2b1a0e"/>
+      <ellipse cx="122" cy="98" rx="15" ry="11" fill="#2b1a0e"/>
+      <!-- mouth -->
+      <path d="M86 136 C96 128, 104 128, 114 136" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+      <!-- folded rim at bottom (wraps around head, no hollow interior shown) -->
+      <path d="M44 162 C44 150, 156 150, 156 162 L152 184 C152 192, 48 192, 48 184 Z" fill="url(#ph-p2)" stroke="#9a6f3a" stroke-width="2.5"/>
+      <path d="M50 166 C75 174, 125 174, 150 166" fill="none" stroke="#a97845" stroke-width="1.5" opacity="0.7"/>
     </svg>`
   };
 
