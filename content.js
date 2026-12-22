@@ -753,7 +753,7 @@ pico.instantiate_detection_memory = function(size)
           showBadge('Super Caput: face detection error — switched to manual mode. Drag the overlay where you want it.', 4500);
         }
       }
-      const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
+      const seenRecently = (performance.now() - state.lastFaceSeenAt) < 450;
       if (!seenRecently) {
         // Face is gone: forget the old placement so the next appearance
         // (possibly elsewhere in the frame) is placed fresh, even in
