@@ -502,8 +502,13 @@ pico.instantiate_detection_memory = function(size)
         if (state.customImage) {
           const p = document.getElementById('ph-pumpkin');
           if (p) { p.dataset.overlay = ''; p.dataset.customSrc = ''; }
+        } else if (!state._customImageWarned) {
+          state._customImageWarned = true;
+          showBadge('Pumpkin Head: custom image not found. Re-upload it in the extension popup.', 5000);
         }
       }).catch(() => { state._customImageLoading = false; });
+    } else if (state.settings.overlay === 'custom' && state.customImage) {
+      state._customImageWarned = false;
     }
     let root = document.getElementById('ph-overlay-root');
     if (!root) {

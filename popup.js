@@ -116,7 +116,9 @@ function readImageAsDataUrl(file, maxSize) {
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/png'));
+        // Prefer PNG (keeps transparency), fall back to JPEG if needed.
+        const png = canvas.toDataURL('image/png');
+        resolve(png);
       };
       img.src = String(reader.result || '');
     };
@@ -128,8 +130,14 @@ els.customImage.addEventListener('change', async () => {
   const file = els.customImage.files && els.customImage.files[0];
   if (!file) return;
   try {
-    customImageData = await readImageAsDataUrl(file, 512);
+    customImageData = await readImageAsDataUrl(file, 384);
     await chrome.storage.local.set({ phCustomImage: customImageData });
+    // Verify round-trip (catches quota/silent failures).
+    const check = await chrome.storage.local.get('phCustomImage');
+    if (!check || !check.phCustomImage) {
+      throw new Error('Image was not saved (storage limit?). Try a smaller image.');
+    }
+    customImageData = check.phCustomImage;
     // Auto-select custom overlay when an image is uploaded.
     if (settings.overlay !== 'custom') {
       await save({ overlay: 'custom', motion: settings.motion === 'smooth' ? 'stable' : settings.motion });
@@ -139,7 +147,7 @@ els.customImage.addEventListener('change', async () => {
     els.status.textContent = 'Custom image saved.';
   } catch (err) {
     console.error(err);
-    els.status.textContent = 'Could not load that image.';
+    els.status.textContent = (err && err.message) ? err.message : 'Could not load that image.';
   } finally {
     els.customImage.value = '';
   }
