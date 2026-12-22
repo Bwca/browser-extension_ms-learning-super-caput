@@ -754,6 +754,13 @@ pico.instantiate_detection_memory = function(size)
         }
       }
       const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
+      if (!seenRecently) {
+        // Face is gone: forget the old placement so the next appearance
+        // (possibly elsewhere in the frame) is placed fresh, even in
+        // "No movement" mode.
+        state.target = null;
+        state.current = null;
+      }
       if (!seenRecently || !state.target) {
         hidePumpkin();
         if (!state.noFaceHintShown && state.startedAt && (performance.now() - state.startedAt) > 8000) {
