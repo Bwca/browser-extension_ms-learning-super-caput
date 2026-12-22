@@ -1,6 +1,7 @@
 const DEFAULTS = {
   enabled: true,
   mode: 'auto',
+  overlay: 'pumpkin',
   padding: 0.35,
   manual: { x: 0.72, y: 0.58, size: 0.28 },
   recalibrateAt: 0
@@ -9,6 +10,7 @@ const DEFAULTS = {
 const els = {
   enabled: document.getElementById('enabled'),
   mode: document.getElementById('mode'),
+  overlay: document.getElementById('overlay'),
   padding: document.getElementById('padding'),
   paddingValue: document.getElementById('paddingValue'),
   recalibrate: document.getElementById('recalibrate'),
@@ -31,13 +33,15 @@ async function load() {
 function render() {
   els.enabled.checked = !!settings.enabled;
   els.mode.value = settings.mode === 'manual' ? 'manual' : 'auto';
+  els.overlay.value = settings.overlay || 'pumpkin';
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 1.5) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
+  const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag' }[settings.overlay] || 'Pumpkin';
   els.status.textContent = settings.enabled
     ? (settings.mode === 'auto'
-      ? 'Auto mode: tracking faces on Learn video pages.'
-      : 'Manual mode: drag the pumpkin on the video; scroll to resize.')
+      ? `Auto mode: ${name} tracking faces on video pages.`
+      : `Manual mode: drag/resize the ${name.toLowerCase()} on the video.`)
     : 'Pumpkin Head is off.';
 }
 
@@ -53,6 +57,7 @@ async function save(patch = {}) {
 
 els.enabled.addEventListener('change', () => save({ enabled: els.enabled.checked }));
 els.mode.addEventListener('change', () => save({ mode: els.mode.value }));
+els.overlay.addEventListener('change', () => save({ overlay: els.overlay.value }));
 els.padding.addEventListener('input', () => {
   const v = clamp(Number(els.padding.value) / 100, 0, 1.5);
   save({ padding: v });

@@ -4,11 +4,13 @@
   const DEFAULTS = {
     enabled: true,
     mode: 'auto', // 'auto' | 'manual'
+    overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
     padding: 0.35,
     manual: { x: 0.72, y: 0.58, size: 0.28 } // relative to video content rect
   };
 
-  const PUMPKIN_SVG = `
+  const OVERLAYS = {
+    pumpkin: `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         <radialGradient id="ph-g" cx="35%" cy="30%" r="75%">
@@ -41,7 +43,59 @@
       <rect x="85" y="132" width="6" height="8" rx="1" fill="#f28c28" opacity="0.9"/>
       <rect x="109" y="132" width="6" height="8" rx="1" fill="#f28c28" opacity="0.9"/>
       <rect x="97" y="148" width="6" height="8" rx="1" fill="#f28c28" opacity="0.9"/>
-    </svg>`;
+    </svg>`,
+    bucket: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="ph-b" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#d9d9d9"/>
+          <stop offset="50%" stop-color="#9a9a9a"/>
+          <stop offset="100%" stop-color="#6f6f6f"/>
+        </linearGradient>
+      </defs>
+      <!-- handle -->
+      <path d="M55 55 C55 10, 145 10, 145 55" fill="none" stroke="#7a7a7a" stroke-width="8" stroke-linecap="round"/>
+      <path d="M55 55 C55 14, 145 14, 145 55" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
+      <!-- rim -->
+      <ellipse cx="100" cy="58" rx="62" ry="14" fill="#b5b5b5" stroke="#6e6e6e" stroke-width="3"/>
+      <!-- body -->
+      <path d="M42 62 L60 190 C62 200, 138 200, 140 190 L158 62 Z" fill="url(#ph-b)" stroke="#666" stroke-width="3"/>
+      <!-- ridges -->
+      <path d="M58 95 L142 95" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
+      <path d="M60 130 L140 130" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
+      <path d="M62 165 L138 165" stroke="#7d7d7d" stroke-width="2" opacity="0.7"/>
+      <!-- shine -->
+      <path d="M70 75 L78 175" stroke="#ececec" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+    </svg>`,
+    bag: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="ph-p" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#e2c48f"/>
+          <stop offset="100%" stop-color="#c79a5a"/>
+        </linearGradient>
+      </defs>
+      <!-- bag body -->
+      <path d="M45 55 L35 190 C35 200, 165 200, 165 190 L155 55 Z" fill="url(#ph-p)" stroke="#9a6f3a" stroke-width="3"/>
+      <!-- fold top -->
+      <path d="M40 55 L160 55 L155 78 L45 78 Z" fill="#d8b57a" stroke="#9a6f3a" stroke-width="3"/>
+      <path d="M45 78 L155 78" stroke="#8a6235" stroke-width="2" opacity="0.6"/>
+      <!-- creases -->
+      <path d="M80 80 L74 185" stroke="#b48754" stroke-width="2" opacity="0.5"/>
+      <path d="M120 80 L126 185" stroke="#b48754" stroke-width="2" opacity="0.5"/>
+      <path d="M100 80 L100 188" stroke="#b48754" stroke-width="2" opacity="0.35"/>
+      <!-- eye holes -->
+      <ellipse cx="78" cy="125" rx="14" ry="10" fill="#2b1a0e"/>
+      <ellipse cx="122" cy="125" rx="14" ry="10" fill="#2b1a0e"/>
+      <!-- mouth -->
+      <path d="M82 158 C95 170, 105 170, 118 158" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  function getOverlaySvg() {
+    const key = (state.settings && state.settings.overlay) || 'pumpkin';
+    return OVERLAYS[key] || OVERLAYS.pumpkin;
+  }
 
   const state = {
     settings: { ...DEFAULTS, manual: { ...DEFAULTS.manual } },
@@ -398,9 +452,16 @@ pico.instantiate_detection_memory = function(size)
     if (!pumpkin) {
       pumpkin = document.createElement('div');
       pumpkin.id = 'ph-pumpkin';
-      pumpkin.innerHTML = PUMPKIN_SVG;
+      pumpkin.dataset.overlay = (state.settings && state.settings.overlay) || 'pumpkin';
+      pumpkin.innerHTML = getOverlaySvg();
       root.appendChild(pumpkin);
       attachManualHandlers(pumpkin);
+    } else {
+      const desired = getOverlaySvg();
+      if (pumpkin.dataset.overlay !== ((state.settings && state.settings.overlay) || 'pumpkin')) {
+        pumpkin.innerHTML = desired;
+        pumpkin.dataset.overlay = (state.settings && state.settings.overlay) || 'pumpkin';
+      }
     }
     return pumpkin;
   }

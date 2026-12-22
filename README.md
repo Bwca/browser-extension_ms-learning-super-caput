@@ -12,7 +12,8 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 - Tries the browser's built-in `FaceDetector` (Shape Detection API) first to locate faces in the `<video>` element in real time.
 - If native `FaceDetector` is missing or not implemented (common on Linux / some builds), falls back to a bundled **MediaPipe Face Detector** (WASM, runs locally, no flag needed).
 - Positions a pumpkin overlay over the detected face (with smoothing so it doesn't jitter).
-- Falls back to a manual draggable/resizable pumpkin when no detector is available or no face is found.
+- Lets you pick the overlay (pumpkin, bucket, or paper bag) from the popup.
+- Falls back to a manual draggable/resizable overlay when no detector is available or no face is found.
 
 ## Install (Chrome / Edge, unpacked)
 
