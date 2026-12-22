@@ -2,6 +2,7 @@ const DEFAULTS = {
   enabled: true,
   mode: 'auto',
   overlay: 'pumpkin',
+  motion: 'smooth',
   padding: 1.4,
   manual: { x: 0.72, y: 0.58, size: 0.28 },
   recalibrateAt: 0
@@ -11,6 +12,7 @@ const els = {
   enabled: document.getElementById('enabled'),
   mode: document.getElementById('mode'),
   overlay: document.getElementById('overlay'),
+  motion: document.getElementById('motion'),
   padding: document.getElementById('padding'),
   paddingValue: document.getElementById('paddingValue'),
   recalibrate: document.getElementById('recalibrate'),
@@ -28,6 +30,9 @@ async function load() {
   const stored = await chrome.storage.sync.get('phSettings');
   settings = { ...DEFAULTS, ...(stored.phSettings || {}), manual: { ...DEFAULTS.manual, ...((stored.phSettings || {}).manual || {}) } };
   if (Number(settings.padding) < 0.8) settings.padding = DEFAULTS.padding;
+  if (! (stored.phSettings || {}).motion && (settings.overlay === 'bucket' || settings.overlay === 'bag')) {
+    settings.motion = 'stable';
+  }
   render();
 }
 
@@ -35,6 +40,7 @@ function render() {
   els.enabled.checked = !!settings.enabled;
   els.mode.value = settings.mode === 'manual' ? 'manual' : 'auto';
   els.overlay.value = settings.overlay || 'pumpkin';
+  els.motion.value = settings.motion === 'stable' ? 'stable' : 'smooth';
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
@@ -58,7 +64,13 @@ async function save(patch = {}) {
 
 els.enabled.addEventListener('change', () => save({ enabled: els.enabled.checked }));
 els.mode.addEventListener('change', () => save({ mode: els.mode.value }));
-els.overlay.addEventListener('change', () => save({ overlay: els.overlay.value }));
+els.overlay.addEventListener('change', () => {
+  const overlay = els.overlay.value;
+  // Solid overlays look better without wobble.
+  const motion = (overlay === 'bucket' || overlay === 'bag') ? 'stable' : settings.motion;
+  save({ overlay, motion });
+});
+els.motion.addEventListener('change', () => save({ motion: els.motion.value }));
 els.padding.addEventListener('input', () => {
   const v = clamp(Number(els.padding.value) / 100, 0, 3.0);
   save({ padding: v });

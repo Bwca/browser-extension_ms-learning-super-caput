@@ -5,6 +5,7 @@
     enabled: true,
     mode: 'auto', // 'auto' | 'manual'
     overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
+    motion: 'smooth', // 'smooth' | 'stable'
     padding: 1.4,
     manual: { x: 0.72, y: 0.58, size: 0.28 } // relative to video content rect
   };
@@ -428,6 +429,12 @@ pico.instantiate_detection_memory = function(size)
       const stored = await chrome.storage.sync.get('phSettings');
       const s = stored && stored.phSettings ? stored.phSettings : {};
       state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
+      // Migrate too-small padding from older versions.
+      if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
+      // Solid overlays default to stable motion unless explicitly set.
+      if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag')) {
+        state.settings.motion = 'stable';
+      }
     } catch (e) {
       state.settings = { ...DEFAULTS, manual: { ...DEFAULTS.manual } };
     }
@@ -440,6 +447,10 @@ pico.instantiate_detection_memory = function(size)
     const s = changes.phSettings.newValue || {};
     const prevRecal = (state.settings && state.settings.recalibrateAt) || 0;
     state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
+    if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
+    if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag')) {
+      state.settings.motion = 'stable';
+    }
     applyMode();
     if (!state.settings.enabled) hidePumpkin();
     if (s.recalibrateAt && s.recalibrateAt !== prevRecal) {
