@@ -23,4 +23,12 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 ## Notes
 
 - Face detection uses the Shape Detection API (`FaceDetector`). If it's not available in your browser build, enable `chrome://flags/#enable-experimental-web-platform-features` (or use the manual mode).
+- Manual mode: drag the pumpkin to position it and use the mouse wheel over it to resize. Position is saved.
 - The overlay runs inside the video player iframe; it does not modify the video or your Microsoft account.
+
+## Project layout
+
+- `manifest.json` — MV3 extension manifest
+- `content.js` / `content.css` — injected into the Learn video player iframe; finds the `<video>`, runs face detection, draws the pumpkin overlay
+- `popup.html` / `popup.js` / `popup.css` — extension popup (toggle/mode/padding)
+- `icons/` — extension icons

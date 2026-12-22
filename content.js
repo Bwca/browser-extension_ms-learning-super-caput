@@ -60,6 +60,8 @@
     detecting: false,
     lastDetectionAt: 0,
     lastFaceSeenAt: 0,
+    startedAt: 0,
+    noFaceHintShown: false,
     target: null, // {x,y,size} in viewport px (top-left of pumpkin)
     current: null,
     raf: 0,
@@ -128,6 +130,8 @@
       state.target = null;
       state.current = null;
       state.lastFaceSeenAt = 0;
+      state.noFaceHintShown = false;
+      state.startedAt = performance.now();
       if (!state.detector && state.settings.mode === 'auto') initDetector();
       showBadge('Pumpkin Head: recalibrating...');
     }
@@ -429,6 +433,7 @@
         detectFace(video).then((bbox) => {
           if (!bbox) return;
           state.lastFaceSeenAt = performance.now();
+          state.noFaceHintShown = false;
           const target = faceToTarget(bbox, video);
           if (target) state.target = target;
         });
@@ -438,6 +443,10 @@
       const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
       if (!seenRecently || !state.target) {
         hidePumpkin();
+        if (!state.noFaceHintShown && state.startedAt && (performance.now() - state.startedAt) > 8000) {
+          state.noFaceHintShown = true;
+          showBadge('Pumpkin Head: no face detected (yet). If the tutor is visible, try Manual mode or Recalibrate.', 4500);
+        }
         return;
       }
     } else {
@@ -525,7 +534,7 @@
 
     if (!state.detectorAvailable && state.settings.mode === 'auto') {
       log('No FaceDetector; manual mode will be used until available.');
-      // Don't nag immediately; badge will show if detection is attempted/fails.
+      showBadge('Pumpkin Head: FaceDetector API not available. Using manual mode (drag/scroll the pumpkin). You can enable chrome://flags/#enable-experimental-web-platform-features and reload.', 5000);
     }
 
     try {
@@ -560,6 +569,7 @@
     obs.observe(document.documentElement || document, { childList: true, subtree: true });
     state.observer = obs;
 
+    state.startedAt = performance.now();
     state.raf = requestAnimationFrame(tick);
     log('Ready.', { mode: state.settings.mode, detectorAvailable: state.detectorAvailable });
   }
