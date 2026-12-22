@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="sc-bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#3d2514"/>
+      <stop offset="55%" stop-color="#22150c"/>
+      <stop offset="100%" stop-color="#120b07"/>
+    </radialGradient>
+    <radialGradient id="sc-glow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#ff9d3c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ff9d3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-pump" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffbd66"/>
+      <stop offset="48%" stop-color="#f28c28"/>
+      <stop offset="100%" stop-color="#c95c06"/>
+    </linearGradient>
+    <linearGradient id="sc-stem" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#96c751"/>
+      <stop offset="100%" stop-color="#4d7a1f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" fill="url(#sc-bg)"/>
+  <circle cx="64" cy="68" r="58" fill="url(#sc-glow)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="25" fill="none" stroke="#7a4a24" stroke-width="2" opacity="0.65"/>
+  <path d="M60 31 C58 21, 68 16, 77 19 C70 19, 67 24, 67 32 Z" fill="url(#sc-stem)"/>
+  <rect x="58" y="25" width="12" height="18" rx="5" fill="url(#sc-stem)"/>
+  <ellipse cx="64" cy="75" rx="46" ry="39" fill="url(#sc-pump)" stroke="#8f3f08" stroke-width="2.5"/>
+  <path d="M44 40 C35 56, 35 94, 45 112" fill="none" stroke="#b9540c" stroke-width="2.5" opacity="0.6"/>
+  <path d="M84 40 C93 56, 93 94, 83 112" fill="none" stroke="#b9540c" stroke-width="2.5" opacity="0.6"/>
+  <path d="M64 37 C58 55, 58 95, 64 113" fill="none" stroke="#b9540c" stroke-width="2.2" opacity="0.45"/>
+  <ellipse cx="40" cy="57" rx="9" ry="15" fill="#ffe0a8" opacity="0.28" transform="rotate(-24 40 57)"/>
+  <polygon points="35,65 51,51 55,71" fill="#2e1604"/>
+  <polygon points="93,65 77,51 73,71" fill="#2e1604"/>
+  <polygon points="64,68 58,84 70,84" fill="#2e1604"/>
+  <path d="M37 89 L46 87 L51 95 L60 86 L64 96 L68 86 L77 95 L82 87 L91 89 L88 103 L78 100 L70 109 L64 102 L58 109 L50 100 L40 103 Z" fill="#2e1604"/>
+</svg>
