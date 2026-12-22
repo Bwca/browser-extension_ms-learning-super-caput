@@ -636,28 +636,25 @@ pico.instantiate_detection_memory = function(size)
     if (isAutoMode()) {
       const noMovement = state.settings.motion === 'none';
       const hasPlacement = !!(state.target && state.current);
-      // In "no movement" mode, keep the initial placement until recalibrated.
-      if (!(noMovement && hasPlacement)) {
-        if ((ts - state.lastDetectionAt) > 180 && video.readyState >= 2 && video.videoWidth) {
-          state.lastDetectionAt = ts;
-          try {
-            const faces = detectFacesOnVideo(video);
-            if (faces.length) {
-              state.lastFaceSeenAt = performance.now();
-              state.noFaceHintShown = false;
+      if ((ts - state.lastDetectionAt) > 180 && video.readyState >= 2 && video.videoWidth) {
+        state.lastDetectionAt = ts;
+        try {
+          const faces = detectFacesOnVideo(video);
+          if (faces.length) {
+            state.lastFaceSeenAt = performance.now();
+            state.noFaceHintShown = false;
+            // In "no movement" mode, keep the initial placement until recalibrated.
+            if (!(noMovement && hasPlacement)) {
               const target = faceToTarget(faces[0], video);
               if (target) state.target = target;
             }
-          } catch (e) {
-            log('Detection error (falling back to manual):', e && e.message ? e.message : e);
-            state.detectorReady = false;
-            applyMode();
-            showBadge('Pumpkin Head: face detection error — switched to manual mode. Drag the pumpkin where you want it.', 4500);
           }
+        } catch (e) {
+          log('Detection error (falling back to manual):', e && e.message ? e.message : e);
+          state.detectorReady = false;
+          applyMode();
+          showBadge('Pumpkin Head: face detection error — switched to manual mode. Drag the pumpkin where you want it.', 4500);
         }
-      } else {
-        // Still mark as seen so the overlay doesn't hide.
-        state.lastFaceSeenAt = performance.now();
       }
       const seenRecently = (performance.now() - state.lastFaceSeenAt) < 1200;
       if (!seenRecently || !state.target) {
