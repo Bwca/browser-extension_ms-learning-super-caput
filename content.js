@@ -527,6 +527,7 @@
   }
 
   async function init() {
+    log('Script loaded.', { url: location.href, readyState: document.readyState });
     await loadSettings();
     initDetector();
     ensureOverlay();
@@ -575,8 +576,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
+    document.addEventListener('DOMContentLoaded', () => { init().catch((e) => console.error('[PumpkinHead] init failed', e)); }, { once: true });
   } else {
-    init();
+    init().catch((e) => console.error('[PumpkinHead] init failed', e));
   }
 })();
