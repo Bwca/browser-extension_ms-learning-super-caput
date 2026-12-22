@@ -167,16 +167,21 @@
     el.style.width = `${size}px`;
     el.style.height = `${size}px`;
     el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    el.style.opacity = '1';
   }
 
   function showPumpkin() {
     const el = ensureOverlay();
     el.classList.add('ph-visible');
+    el.style.opacity = '1';
   }
 
   function hidePumpkin() {
     const el = getPumpkin();
-    if (el) el.classList.remove('ph-visible');
+    if (el) {
+      el.classList.remove('ph-visible');
+      el.style.opacity = '0';
+    }
   }
 
   function applyMode() {
