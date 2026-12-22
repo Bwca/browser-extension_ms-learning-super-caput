@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Pumpkin Head",
-  "version": "0.2.8",
-  "description": "Covers the uncanny AI tutor face in Microsoft Learn videos with a pumpkin. (Baked-in face detector, no external requests.)",
+  "version": "0.2.9",
+  "description": "Covers the AI tutor face in Microsoft Learn videos with a pumpkin. (Baked-in face detector, no external requests.)",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://learn.microsoft.com/*",
+    "https://learn-video.azurefd.net/*"
   ],
   "action": {
     "default_title": "Pumpkin Head",
@@ -27,7 +28,8 @@
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "https://learn.microsoft.com/*",
+        "https://learn-video.azurefd.net/*"
       ],
       "js": [
         "content.js"
