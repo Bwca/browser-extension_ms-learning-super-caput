@@ -9,9 +9,10 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 ## How it works
 
 - Runs on Microsoft Learn video player pages (`learn-video.azurefd.net`).
-- Uses the browser's built-in `FaceDetector` (Shape Detection API) to locate faces in the `<video>` element in real time.
+- Tries the browser's built-in `FaceDetector` (Shape Detection API) first to locate faces in the `<video>` element in real time.
+- If native `FaceDetector` is missing or not implemented (common on Linux / some builds), falls back to a bundled **MediaPipe Face Detector** (WASM, runs locally, no flag needed).
 - Positions a pumpkin overlay over the detected face (with smoothing so it doesn't jitter).
-- Falls back to a manual draggable/resizable pumpkin when face detection is unavailable or no face is found.
+- Falls back to a manual draggable/resizable pumpkin when no detector is available or no face is found.
 
 ## Install (Chrome / Edge, unpacked)
 
@@ -22,9 +23,13 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 
 ## Notes
 
-- Face detection uses the Shape Detection API (`FaceDetector`). If it's not available in your browser build, enable `chrome://flags/#enable-experimental-web-platform-features` (or use the manual mode).
+- Face tracking works cross-platform: native `FaceDetector` when available, otherwise a bundled MediaPipe WASM model (no browser flag, no CDN at runtime).
 - Manual mode: drag the pumpkin to position it and use the mouse wheel over it to resize. Position is saved.
 - The overlay runs inside the video player iframe; it does not modify the video or your Microsoft account.
+
+## Testing without installing the extension
+
+For quick debugging, paste `pumpkin-console-test.js` (see `junk/pumpkin` shared copy) into the video iframe's DevTools console.
 
 ## Project layout
 
