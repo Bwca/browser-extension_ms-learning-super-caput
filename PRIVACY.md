@@ -31,9 +31,10 @@ Any custom overlay image you choose to upload is stored locally in the browser's
 ## Permissions
 
 - **Storage** — stores your settings and, optionally, a custom overlay image locally.
-- **Unlimited storage** — supports storing a user-provided custom overlay image locally (feature currently hidden/in development).
-- **Host access to `learn.microsoft.com`** — injects the overlay script on Microsoft Learn training pages.
-- **Host access to `learn-video.azurefd.net`** — injects the overlay script into the Learn video player iframe where the video element lives.
+- **Site access limited to `learn.microsoft.com`** — injects the overlay script on Microsoft Learn training pages.
+- **Site access limited to `learn-video.azurefd.net`** — injects the overlay script into the Learn video player iframe where the video element lives.
+
+No other permissions are requested.
 
 ## Third-party components
 

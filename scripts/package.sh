@@ -10,6 +10,7 @@ VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['versi
 OUT="dist/super-caput-v${VERSION}.zip"
 
 mkdir -p dist
+rm -f dist/super-caput-v*.zip
 rm -f "$OUT"
 
 # Runtime files packaged in the extension.

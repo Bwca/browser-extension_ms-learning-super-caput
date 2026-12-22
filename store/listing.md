@@ -59,21 +59,13 @@ Super Caput has a single purpose: to cover the face of the presenter in Microsof
 Stores the user's extension preferences (enabled state, mode, overlay selection, motion style, detection speed, padding and manual overlay position) in chrome.storage so settings persist across pages and reloads.
 ```
 
-**`unlimitedStorage`**
-
-```text
-Supports local storage of an optional user-provided custom overlay image. The custom-image feature is hidden in this release; nothing is transmitted off the device.
-```
-
-> **Review note:** Because the custom-image feature is hidden from the UI in this release, consider removing `unlimitedStorage` from `manifest.json` before submitting if you want the smallest possible permission set. Re-add it when the custom-image feature ships.
-
-**Host permission: `https://learn.microsoft.com/*`**
+**Site access: `https://learn.microsoft.com/*`** (content script match pattern only — no separate `host_permissions` are requested)
 
 ```text
 Required to inject the overlay content script on Microsoft Learn training pages, which host the video modules the extension is built for.
 ```
 
-**Host permission: `https://learn-video.azurefd.net/*`**
+**Site access: `https://learn-video.azurefd.net/*`** (content script match pattern only — no separate `host_permissions` are requested)
 
 ```text
 Required to inject the overlay content script into the embedded Learn video player iframe, where the <video> element lives and the overlay must be positioned over the detected face.
@@ -125,5 +117,4 @@ Raw, uncropped screenshots of every mask are in `screenshots/`.
 4. Upload the zip in the Chrome Web Store Developer Dashboard.
 5. Paste the listing fields above, upload the 5 screenshots, icon, and optional promo images.
 6. Fill in the privacy policy URL (hosted `PRIVACY.md`) and complete the Privacy practices tab.
-7. Decide whether to keep `unlimitedStorage` (see review note above).
-8. Add a top-level `LICENSE` for the project if you plan to publish the repo publicly.
+7. Add a top-level `LICENSE` for the project if you plan to publish the repo publicly.

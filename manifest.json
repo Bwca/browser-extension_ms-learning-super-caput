@@ -1,15 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Super Caput",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Covers the AI tutor's face in Microsoft Learn training videos with a selectable overlay. Runs locally; no external requests.",
   "permissions": [
-    "storage",
-    "unlimitedStorage"
-  ],
-  "host_permissions": [
-    "https://learn.microsoft.com/*",
-    "https://learn-video.azurefd.net/*"
+    "storage"
   ],
   "action": {
     "default_title": "Super Caput",
