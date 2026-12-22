@@ -1,6 +1,6 @@
 # Super Caput
 
-A browser extension that covers the AI tutor's face in Microsoft Learn training videos with a selectable overlay (pumpkin, bucket, or paper bag). Face tracking runs entirely locally with no external requests.
+A browser extension that covers the AI tutor's face in Microsoft Learn training videos with a selectable overlay (pumpkin, bucket, paper bag, cardboard box, lamp shade, metal trash can, retro CRT TV, or robot head). Face tracking runs entirely locally with no external requests.
 
 ## Why
 
@@ -12,7 +12,7 @@ Some Microsoft Learn training videos include an AI-generated tutor presenter. If
 - Tries the browser's built-in `FaceDetector` (Shape Detection API) first to locate faces in the `<video>` element in real time.
 - If native `FaceDetector` is unavailable, falls back to a baked-in pico.js face detector (no external requests, no CDN at runtime).
 - Positions the selected overlay over the detected face.
-- Overlay options: pumpkin, bucket, or paper bag.
+- Overlay options: pumpkin, bucket, paper bag, cardboard box, lamp shade, metal trash can, retro CRT TV, or robot head.
 - Motion options: Smooth, Stable (less wobble), or No movement (fixed).
 - Falls back to a manual draggable/resizable overlay when detection is unavailable or no face is found.
 

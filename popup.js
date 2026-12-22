@@ -11,6 +11,8 @@ const DEFAULTS = {
   recalibrateAt: 0
 };
 
+const SOLID_OVERLAYS = ['bucket', 'bag', 'box', 'lampshade', 'trashcan', 'tv', 'robot', 'custom'];
+
 const els = {
   enabled: document.getElementById('enabled'),
   mode: document.getElementById('mode'),
@@ -73,7 +75,7 @@ async function load() {
   settings = { ...DEFAULTS, ...(stored.phSettings || {}), manual: { ...DEFAULTS.manual, ...((stored.phSettings || {}).manual || {}) } };
   normalizeSpeedSettings();
   if (Number(settings.padding) < 0.8) settings.padding = DEFAULTS.padding;
-  if (! (stored.phSettings || {}).motion && (settings.overlay === 'bucket' || settings.overlay === 'bag' || settings.overlay === 'custom')) {
+  if (! (stored.phSettings || {}).motion && SOLID_OVERLAYS.includes(settings.overlay)) {
     settings.motion = 'stable';
   }
   render();
@@ -105,7 +107,7 @@ function render() {
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
-  const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag', custom: 'Custom image' }[settings.overlay] || 'Pumpkin';
+  const name = { pumpkin: 'Pumpkin', bucket: 'Bucket', bag: 'Paper bag', box: 'Cardboard box', lampshade: 'Lamp shade', trashcan: 'Metal trash can', tv: 'Retro CRT TV', robot: 'Robot head', custom: 'Custom image' }[settings.overlay] || 'Pumpkin';
   const customNote = (settings.overlay === 'custom' && !customImageData) ? ' (upload an image)' : '';
   els.status.textContent = settings.enabled
     ? (settings.mode === 'auto'
@@ -132,7 +134,7 @@ els.overlay.addEventListener('change', async () => {
   // Solid overlays look better without wobble.
   let motion = settings.motion;
   // WIP: 'custom' overlay option hidden in UI for now.
-  if ((overlay === 'bucket' || overlay === 'bag' || overlay === 'custom') && settings.motion === 'smooth') motion = 'stable';
+  if (SOLID_OVERLAYS.includes(overlay) && settings.motion === 'smooth') motion = 'stable';
   if (overlay === 'pumpkin' && settings.motion === 'stable') motion = 'smooth';
   await save({ overlay, motion });
   if (overlay === 'custom' && customImageData) {

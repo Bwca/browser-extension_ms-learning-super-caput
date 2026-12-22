@@ -4,7 +4,7 @@
   const DEFAULTS = {
     enabled: true,
     mode: 'auto', // 'auto' | 'manual'
-    overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
+    overlay: 'pumpkin', // see OVERLAYS below
     motion: 'smooth', // 'smooth' | 'stable'
     padding: 1.4,
     scanIntervalMs: 180, // how often face detection runs
@@ -102,8 +102,212 @@
       <!-- subtle bottom edge shadow (no ring/hole) -->
       <path d="M46 170 C72 188, 128 188, 154 170" fill="none" stroke="#8a6235" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
     
+      </g></svg>`,
+    box: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
+      <defs>
+        <linearGradient id="ph-box-g" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#d2a365"/>
+          <stop offset="55%" stop-color="#c29254"/>
+          <stop offset="100%" stop-color="#a9783f"/>
+        </linearGradient>
+        <linearGradient id="ph-box-top" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#e2ba80"/>
+          <stop offset="100%" stop-color="#cfa266"/>
+        </linearGradient>
+      </defs>
+      <!-- solid cardboard box (upside down on head: closed bottom on top) -->
+      <polygon points="44,42 60,25 140,25 156,42" fill="url(#ph-box-top)" stroke="#7a5428" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="44" y="42" width="112" height="140" rx="4" fill="url(#ph-box-g)" stroke="#7a5428" stroke-width="3"/>
+      <!-- packing tape seam across top and down the front -->
+      <path d="M94 25 L106 25 L106 42 L94 42 Z" fill="#ead7ae" opacity="0.9"/>
+      <rect x="94" y="42" width="12" height="140" fill="#ead7ae" opacity="0.7"/>
+      <!-- cardboard corrugation hints -->
+      <path d="M50 60 L50 176 M150 60 L150 176" stroke="#8f6532" stroke-width="1.5" opacity="0.35"/>
+      <path d="M52 174 C78 182, 122 182, 148 174" fill="none" stroke="#7a5428" stroke-width="2" opacity="0.35"/>
+      <!-- cut-out eye holes -->
+      <ellipse cx="72" cy="96" rx="12" ry="10" fill="#2a1c0f"/>
+      <ellipse cx="128" cy="96" rx="12" ry="10" fill="#2a1c0f"/>
+      <ellipse cx="72" cy="96" rx="8" ry="6" fill="#160e07" opacity="0.7"/>
+      <ellipse cx="128" cy="96" rx="8" ry="6" fill="#160e07" opacity="0.7"/>
+      <!-- small mouth hole -->
+      <rect x="90" y="126" width="20" height="7" rx="3.5" fill="#2a1c0f"/>
+      <!-- shipping label -->
+      <rect x="114" y="136" width="32" height="30" rx="2" fill="#f3ead6" stroke="#b79a6d" stroke-width="1.5" transform="rotate(-3 130 151)"/>
+      <path d="M120 144 L140 143 M120 150 L136 149 M120 156 L138 155" stroke="#8a7a5c" stroke-width="1.5" opacity="0.8"/>
+      <rect x="120" y="160" width="12" height="3" fill="#3a2a18" opacity="0.6"/>
+      <!-- fragile stamp -->
+      <text x="53" y="164" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#a8322a" transform="rotate(-4 53 164)" opacity="0.85">FRAGILE</text>
+      </g></svg>`,
+    lampshade: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
+      <defs>
+        <linearGradient id="ph-lamp-g" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#e8d2a4"/>
+          <stop offset="45%" stop-color="#f7e9c8"/>
+          <stop offset="100%" stop-color="#dcbf88"/>
+        </linearGradient>
+      </defs>
+      <!-- finial on top -->
+      <rect x="96" y="12" width="8" height="20" rx="2" fill="#8a6a34"/>
+      <circle cx="100" cy="10" r="8" fill="#c9a227" stroke="#8a6a34" stroke-width="2"/>
+      <circle cx="97" cy="7" r="2.5" fill="#f0d97a" opacity="0.9"/>
+      <!-- solid fabric lampshade (covers the head, opaque) -->
+      <path d="M66 30 C80 24, 120 24, 134 30 L176 176 C142 190, 58 190, 24 176 Z" fill="url(#ph-lamp-g)" stroke="#9a7c48" stroke-width="3" stroke-linejoin="round"/>
+      <!-- pleats -->
+      <path d="M80 34 L50 178" stroke="#b99a66" stroke-width="2" opacity="0.5"/>
+      <path d="M90 32 L76 182" stroke="#b99a66" stroke-width="2" opacity="0.45"/>
+      <path d="M100 31 L100 183" stroke="#b99a66" stroke-width="2" opacity="0.45"/>
+      <path d="M110 32 L124 182" stroke="#b99a66" stroke-width="2" opacity="0.45"/>
+      <path d="M120 34 L150 178" stroke="#b99a66" stroke-width="2" opacity="0.5"/>
+      <!-- trim bands -->
+      <path d="M66 30 C80 24, 120 24, 134 30" fill="none" stroke="#8f3b3b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M24 176 C58 190, 142 190, 176 176" fill="none" stroke="#8f3b3b" stroke-width="6" stroke-linecap="round"/>
+      <!-- scalloped fringe -->
+      <path d="M27 182 C38 190, 50 194, 62 196 C74 198, 86 199, 100 199 C114 199, 126 198, 138 196 C150 194, 162 190, 173 182" fill="none" stroke="#e2c58f" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+      <!-- pull chain -->
+      <path d="M162 168 L170 192" stroke="#b08d3a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="170" cy="194" r="4" fill="#c9a227" stroke="#8a6a34" stroke-width="1.5"/>
+      </g></svg>`,
+    trashcan: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
+      <defs>
+        <linearGradient id="ph-can-g" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#aab4ba"/>
+          <stop offset="28%" stop-color="#e6ecef"/>
+          <stop offset="55%" stop-color="#c2cbd0"/>
+          <stop offset="100%" stop-color="#8a949a"/>
+        </linearGradient>
+        <linearGradient id="ph-can-top" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#9aa4aa"/>
+          <stop offset="50%" stop-color="#d5dde1"/>
+          <stop offset="100%" stop-color="#8a949a"/>
+        </linearGradient>
+      </defs>
+      <!-- solid galvanized trash can (upside down on head: closed bottom on top) -->
+      <path d="M58 34 C60 26, 140 26, 142 34 L164 176 C142 192, 58 192, 36 176 Z" fill="url(#ph-can-g)" stroke="#667077" stroke-width="3" stroke-linejoin="round"/>
+      <!-- closed bottom on top -->
+      <ellipse cx="100" cy="34" rx="42" ry="11" fill="url(#ph-can-top)" stroke="#667077" stroke-width="2.5"/>
+      <ellipse cx="100" cy="32" rx="28" ry="6" fill="none" stroke="#eef3f5" stroke-width="1.5" opacity="0.65"/>
+      <!-- vertical ribs -->
+      <path d="M72 44 C66 82, 62 132, 58 182" fill="none" stroke="#7d878d" stroke-width="3" opacity="0.5"/>
+      <path d="M86 42 C82 82, 80 134, 78 186" fill="none" stroke="#7d878d" stroke-width="3" opacity="0.45"/>
+      <path d="M100 41 L100 188" fill="none" stroke="#7d878d" stroke-width="3" opacity="0.45"/>
+      <path d="M114 42 C118 82, 120 134, 122 186" fill="none" stroke="#7d878d" stroke-width="3" opacity="0.45"/>
+      <path d="M128 44 C134 82, 138 132, 142 182" fill="none" stroke="#7d878d" stroke-width="3" opacity="0.5"/>
+      <!-- rib highlights -->
+      <path d="M75 46 C69 84, 65 132, 61 180" fill="none" stroke="#f2f6f8" stroke-width="1.5" opacity="0.55"/>
+      <path d="M103 43 L103 186" fill="none" stroke="#f2f6f8" stroke-width="1.5" opacity="0.5"/>
+      <path d="M117 44 C121 84, 123 134, 125 184" fill="none" stroke="#f2f6f8" stroke-width="1.5" opacity="0.55"/>
+      <!-- side handles -->
+      <path d="M52 88 C37 94, 37 112, 50 118" fill="none" stroke="#6f797f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M148 88 C163 94, 163 112, 150 118" fill="none" stroke="#6f797f" stroke-width="5" stroke-linecap="round"/>
+      <!-- lower band and bottom edge (solid, no opening) -->
+      <path d="M39 152 C64 164, 136 164, 161 152" fill="none" stroke="#778188" stroke-width="3" opacity="0.6"/>
+      <path d="M36 176 C58 192, 142 192, 164 176" fill="none" stroke="#5c666c" stroke-width="5" stroke-linecap="round"/>
+      <!-- rivets -->
+      <circle cx="62" cy="70" r="3" fill="#5c666c" opacity="0.7"/>
+      <circle cx="138" cy="70" r="3" fill="#5c666c" opacity="0.7"/>
+      <circle cx="54" cy="144" r="3" fill="#5c666c" opacity="0.6"/>
+      <circle cx="146" cy="144" r="3" fill="#5c666c" opacity="0.6"/>
+      </g></svg>`,
+    tv: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
+      <defs>
+        <linearGradient id="ph-tv-wood" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#9a6634"/>
+          <stop offset="55%" stop-color="#7b4d23"/>
+          <stop offset="100%" stop-color="#5d3817"/>
+        </linearGradient>
+        <linearGradient id="ph-tv-screen" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#173f45"/>
+          <stop offset="55%" stop-color="#0b2025"/>
+          <stop offset="100%" stop-color="#061316"/>
+        </linearGradient>
+      </defs>
+      <!-- rabbit-ear antenna -->
+      <path d="M100 50 L64 16 M100 50 L136 16" fill="none" stroke="#a9b2b8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="64" cy="16" r="4.5" fill="#c9d2d7" stroke="#6f797f" stroke-width="1.5"/>
+      <circle cx="136" cy="16" r="4.5" fill="#c9d2d7" stroke="#6f797f" stroke-width="1.5"/>
+      <circle cx="100" cy="48" r="6" fill="#5c4630"/>
+      <!-- solid wooden TV cabinet -->
+      <rect x="30" y="46" width="140" height="124" rx="16" fill="url(#ph-tv-wood)" stroke="#3e2610" stroke-width="3"/>
+      <!-- feet -->
+      <rect x="46" y="168" width="18" height="9" rx="2" fill="#3e2610"/>
+      <rect x="136" y="168" width="18" height="9" rx="2" fill="#3e2610"/>
+      <!-- screen bezel and glass -->
+      <rect x="42" y="58" width="92" height="82" rx="10" fill="#2a2622" stroke="#1a1714" stroke-width="2"/>
+      <rect x="48" y="64" width="80" height="70" rx="7" fill="url(#ph-tv-screen)"/>
+      <!-- scanlines -->
+      <path d="M52 72 L124 72 M52 80 L124 80 M52 88 L124 88 M52 96 L124 96 M52 104 L124 104 M52 112 L124 112 M52 120 L124 120 M52 128 L124 128" stroke="#7fe3ef" stroke-width="1" opacity="0.18"/>
+      <!-- screen reflection -->
+      <polygon points="56,64 76,64 60,116 52,116" fill="#c7f6ff" opacity="0.12"/>
+      <polygon points="84,64 92,64 74,134 68,134" fill="#c7f6ff" opacity="0.08"/>
+      <!-- control knobs -->
+      <circle cx="154" cy="78" r="8" fill="#d8c7a8" stroke="#4a3b28" stroke-width="2"/>
+      <path d="M154 71 L154 78" stroke="#3e2f1e" stroke-width="2"/>
+      <circle cx="154" cy="102" r="8" fill="#d8c7a8" stroke="#4a3b28" stroke-width="2"/>
+      <path d="M154 102 L160 105" stroke="#3e2f1e" stroke-width="2"/>
+      <!-- speaker grille -->
+      <path d="M144 122 L164 122 M144 127 L164 127 M144 132 L164 132 M144 137 L164 137" stroke="#d8c7a8" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M146 142 L162 142" stroke="#d8c7a8" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+      </g></svg>`,
+    robot: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ph-scale" transform="translate(100,128) scale(1.2,1.0) translate(-100,-110)">
+      <defs>
+        <linearGradient id="ph-robot-g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#dfe7eb"/>
+          <stop offset="45%" stop-color="#aeb9c0"/>
+          <stop offset="100%" stop-color="#7f8b93"/>
+        </linearGradient>
+        <linearGradient id="ph-robot-visor" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#243038"/>
+          <stop offset="100%" stop-color="#11191e"/>
+        </linearGradient>
+      </defs>
+      <!-- antenna -->
+      <path d="M100 38 L100 16" stroke="#6f7b83" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="12" r="7" fill="#ff5a4f" stroke="#8f2b24" stroke-width="2"/>
+      <circle cx="98" cy="10" r="2" fill="#ffd0cc" opacity="0.9"/>
+      <!-- ear bolts -->
+      <circle cx="42" cy="110" r="12" fill="#8f9ba3" stroke="#5b676e" stroke-width="2.5"/>
+      <circle cx="42" cy="110" r="5" fill="#5b676e"/>
+      <circle cx="158" cy="110" r="12" fill="#8f9ba3" stroke="#5b676e" stroke-width="2.5"/>
+      <circle cx="158" cy="110" r="5" fill="#5b676e"/>
+      <!-- solid metal robot head -->
+      <rect x="42" y="38" width="116" height="138" rx="22" fill="url(#ph-robot-g)" stroke="#5b676e" stroke-width="3"/>
+      <!-- top panel seam -->
+      <path d="M54 58 C76 50, 124 50, 146 58" fill="none" stroke="#6f7b83" stroke-width="2" opacity="0.6"/>
+      <!-- visor / eye band -->
+      <rect x="58" y="76" width="84" height="34" rx="12" fill="url(#ph-robot-visor)" stroke="#4b5860" stroke-width="2"/>
+      <!-- glowing eyes -->
+      <circle cx="79" cy="93" r="12" fill="#5ff2ff" opacity="0.22"/>
+      <circle cx="121" cy="93" r="12" fill="#5ff2ff" opacity="0.22"/>
+      <rect x="70" y="88" width="18" height="10" rx="5" fill="#7ff6ff"/>
+      <rect x="112" y="88" width="18" height="10" rx="5" fill="#7ff6ff"/>
+      <rect x="73" y="90" width="8" height="3" rx="1.5" fill="#e6fdff" opacity="0.85"/>
+      <rect x="115" y="90" width="8" height="3" rx="1.5" fill="#e6fdff" opacity="0.85"/>
+      <!-- mouth grille -->
+      <rect x="68" y="122" width="64" height="30" rx="8" fill="#2a343a" stroke="#4b5860" stroke-width="2"/>
+      <path d="M80 129 L80 145 M92 129 L92 145 M104 129 L104 145 M116 129 L116 145 M76 137 L124 137" stroke="#a7b3ba" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+      <!-- rivets -->
+      <circle cx="54" cy="66" r="3" fill="#6f7b83"/>
+      <circle cx="146" cy="66" r="3" fill="#6f7b83"/>
+      <circle cx="54" cy="156" r="3" fill="#6f7b83"/>
+      <circle cx="146" cy="156" r="3" fill="#6f7b83"/>
+      <!-- chin seam -->
+      <path d="M64 164 C84 172, 116 172, 136 164" fill="none" stroke="#6f7b83" stroke-width="2" opacity="0.5"/>
       </g></svg>`
   };
+
+  // Solid overlays look better without wobble and default to Stable motion.
+  const SOLID_OVERLAYS = ['bucket', 'bag', 'box', 'lampshade', 'trashcan', 'tv', 'robot', 'custom'];
+  const ALL_OVERLAYS = ['pumpkin', ...SOLID_OVERLAYS];
 
   // WIP: custom image overlay support (UI hidden for now).
   function getOverlayKey() {
@@ -489,7 +693,7 @@ pico.instantiate_detection_memory = function(size)
       // Migrate too-small padding from older versions.
       if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
       // Solid overlays default to stable motion unless explicitly set.
-      if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
+      if (!s.motion && SOLID_OVERLAYS.includes(state.settings.overlay)) {
         state.settings.motion = 'stable';
       }
     } catch (e) {
@@ -523,7 +727,7 @@ pico.instantiate_detection_memory = function(size)
     state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
     normalizeSpeedSettings();
     if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
-    if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
+    if (!s.motion && SOLID_OVERLAYS.includes(state.settings.overlay)) {
       state.settings.motion = 'stable';
     }
     // If custom overlay selected but image not loaded yet, load it.
@@ -847,10 +1051,10 @@ pico.instantiate_detection_memory = function(size)
       return;
     }
     if (cmd === 'setOverlay') {
-      const allowed = ['pumpkin', 'bucket', 'bag', 'custom'];
+      const allowed = ALL_OVERLAYS;
       if (allowed.includes(message.value)) {
         state.settings.overlay = message.value;
-        if (!state.settings.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
+        if (!state.settings.motion && SOLID_OVERLAYS.includes(state.settings.overlay)) {
           state.settings.motion = 'stable';
         }
         const pumpkin = document.getElementById('ph-pumpkin');
