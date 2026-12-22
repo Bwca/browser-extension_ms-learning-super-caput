@@ -55,8 +55,10 @@
   const state = {
     settings: { ...DEFAULTS, manual: { ...DEFAULTS.manual } },
     video: null,
-    detector: null,
-    detectorAvailable: false,
+    detector: null, // { kind: 'native'|'mediapipe', detect(video): Promise<bbox|null> }
+    detectorKind: null,
+    detectorReady: false,
+    detectorInitPromise: null,
     detecting: false,
     lastDetectionAt: 0,
     lastFaceSeenAt: 0,
@@ -186,9 +188,10 @@
 
   function applyMode() {
     const el = ensureOverlay();
-    const manual = state.settings.mode === 'manual' || !state.detectorAvailable;
+    const manual = state.settings.mode === 'manual' || !state.detectorReady;
     el.classList.toggle('ph-manual', manual);
   }
+
 
   // ---------- video finding ----------
   function findVideo(root = document) {
@@ -254,22 +257,120 @@
   }
 
   // ---------- detection ----------
-  function initDetector() {
-    if ('FaceDetector' in window) {
-      try {
-        state.detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 4 });
-        state.detectorAvailable = true;
-        log('FaceDetector available.');
-        return true;
-      } catch (e) {
-        log('FaceDetector constructor failed:', e);
-      }
-    } else {
-      log('FaceDetector API not available.');
+  function normalizeNativeBox(bbox) {
+    // Native FaceDetector returns a DOMRectReadOnly in video pixel coords.
+    return { x: bbox.x, y: bbox.y, width: bbox.width, height: bbox.height };
+  }
+
+  function normalizeMediaPipeDetections(result) {
+    const detections = (result && result.detections) || [];
+    if (!detections.length) return null;
+    let best = detections[0];
+    let bestArea = (best.boundingBox?.width || 0) * (best.boundingBox?.height || 0);
+    for (let i = 1; i < detections.length; i++) {
+      const b = detections[i].boundingBox;
+      const area = (b?.width || 0) * (b?.height || 0);
+      if (area > bestArea) { best = detections[i]; bestArea = area; }
     }
-    state.detector = null;
-    state.detectorAvailable = false;
-    return false;
+    const b = best.boundingBox;
+    if (!b) return null;
+    return { x: b.originX, y: b.originY, width: b.width, height: b.height };
+  }
+
+  async function tryNativeDetector() {
+    if (!('FaceDetector' in window)) return null;
+    try {
+      const fd = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 4 });
+      return {
+        kind: 'native',
+        detect: async (video) => {
+          const faces = await fd.detect(video);
+          if (!faces || !faces.length) return null;
+          let best = faces[0];
+          let bestArea = best.boundingBox.width * best.boundingBox.height;
+          for (let i = 1; i < faces.length; i++) {
+            const area = faces[i].boundingBox.width * faces[i].boundingBox.height;
+            if (area > bestArea) { best = faces[i]; bestArea = area; }
+          }
+          return normalizeNativeBox(best.boundingBox);
+        }
+      };
+    } catch (e) {
+      log('Native FaceDetector constructor failed:', e);
+      return null;
+    }
+  }
+
+  async function tryMediaPipeDetector() {
+    try {
+      const base = chrome.runtime.getURL('vendor/mediapipe/');
+      const mod = await import(chrome.runtime.getURL('vendor/mediapipe/vision_bundle.mjs'));
+      const { FaceDetector, FilesetResolver } = mod;
+      const vision = await FilesetResolver.forVisionTasks(base);
+      const fd = await FaceDetector.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: chrome.runtime.getURL('vendor/mediapipe/blaze_face_short_range.tflite'),
+          delegate: 'GPU'
+        },
+        runningMode: 'VIDEO',
+        minDetectionConfidence: 0.45
+      });
+      let lastTs = -1;
+      return {
+        kind: 'mediapipe',
+        detect: async (video) => {
+          const ts = performance.now();
+          // detectForVideo requires monotonically increasing timestamp
+          const safeTs = ts <= lastTs ? lastTs + 1 : ts;
+          lastTs = safeTs;
+          const result = fd.detectForVideo(video, safeTs);
+          return normalizeMediaPipeDetections(result);
+        }
+      };
+    } catch (e) {
+      log('MediaPipe FaceDetector init failed:', e);
+      return null;
+    }
+  }
+
+  async function initDetector() {
+    if (state.detectorInitPromise) return state.detectorInitPromise;
+    state.detectorInitPromise = (async () => {
+      // Prefer native if it actually works, otherwise fall back to MediaPipe.
+      const native = await tryNativeDetector();
+      if (native) {
+        // Probe once to see if the backend is actually implemented.
+        try {
+          // We can't probe without a ready video; accept it tentatively.
+          state.detector = native;
+          state.detectorKind = 'native';
+          state.detectorReady = true;
+          log('Using native FaceDetector (will fall back to MediaPipe if runtime fails).');
+          return true;
+        } catch (e) {
+          log('Native FaceDetector probe failed:', e);
+        }
+      }
+
+      showBadge('Pumpkin Head: loading face detector...');
+      const mp = await tryMediaPipeDetector();
+      if (mp) {
+        state.detector = mp;
+        state.detectorKind = 'mediapipe';
+        state.detectorReady = true;
+        showBadge('Pumpkin Head: face tracking ready.', 1800);
+        log('Using MediaPipe FaceDetector.');
+        return true;
+      }
+
+      state.detector = null;
+      state.detectorKind = null;
+      state.detectorReady = false;
+      log('No face detector available; manual mode only.');
+      showBadge('Pumpkin Head: no face detector available. Using manual mode (drag/resize).', 4500);
+      return false;
+    })();
+    return state.detectorInitPromise;
   }
 
   async function detectFace(video) {
@@ -277,26 +378,39 @@
     if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return null;
     state.detecting = true;
     try {
-      const faces = await state.detector.detect(video);
+      const bbox = await state.detector.detect(video);
       state.detecting = false;
-      if (!faces || faces.length === 0) return null;
-      // Pick the largest face (most likely the tutor).
-      let best = faces[0];
-      let bestArea = best.boundingBox.width * best.boundingBox.height;
-      for (let i = 1; i < faces.length; i++) {
-        const b = faces[i].boundingBox;
-        const area = b.width * b.height;
-        if (area > bestArea) { best = faces[i]; bestArea = area; }
-      }
-      return best.boundingBox;
+      return bbox;
     } catch (e) {
       state.detecting = false;
       const msg = e && e.message ? e.message : String(e);
-      log('Face detection error, switching to manual mode:', msg);
-      state.detectorAvailable = false;
+      log('Face detection error:', msg);
+
+      // If native detector fails at runtime (common: "not implemented"), try MediaPipe.
+      if (state.detectorKind === 'native') {
+        log('Native detector failed at runtime; trying MediaPipe fallback...');
+        state.detector = null;
+        state.detectorReady = false;
+        state.detectorKind = null;
+        state.detectorInitPromise = null;
+        showBadge('Pumpkin Head: switching to MediaPipe face detector...');
+        const mp = await tryMediaPipeDetector();
+        if (mp) {
+          state.detector = mp;
+          state.detectorKind = 'mediapipe';
+          state.detectorReady = true;
+          applyMode();
+          showBadge('Pumpkin Head: face tracking ready.', 1800);
+          return null; // next tick will use it
+        }
+      }
+
+      // No working detector.
       state.detector = null;
+      state.detectorReady = false;
+      state.detectorKind = null;
       if (state.settings.mode === 'auto') {
-        showBadge('Pumpkin Head: face detection failed here — switched to manual mode. Drag the pumpkin where you want it.');
+        showBadge('Pumpkin Head: face detection unavailable here — use manual mode (drag the pumpkin).');
       }
       applyMode();
       return null;
@@ -318,6 +432,7 @@
     const y = faceCy - size / 2 - size * 0.05;
     return { x, y, size };
   }
+
 
   // ---------- manual mode ----------
   function manualToTarget(video) {
@@ -407,7 +522,7 @@
 
   // ---------- main loop ----------
   function isAutoMode() {
-    return state.settings.mode === 'auto' && state.detectorAvailable;
+    return state.settings.mode === 'auto' && state.detectorReady;
   }
 
   function tick(ts) {
@@ -455,7 +570,7 @@
         return;
       }
     } else {
-      // Manual mode: always show over the video.
+      // Manual mode (or no detector yet): always show over the video.
       const target = manualToTarget(video);
       if (target) state.target = target;
     }
@@ -479,6 +594,7 @@
     setPumpkinRect(state.current.x, state.current.y, state.current.size);
   }
 
+
   // ---------- messaging (popup) ----------
   function onMessage(message, _sender, sendResponse) {
     if (!message || message.type !== 'PH_COMMAND') return;
@@ -488,7 +604,8 @@
         ok: true,
         enabled: state.settings.enabled,
         mode: state.settings.mode,
-        detectorAvailable: state.detectorAvailable,
+        detectorAvailable: state.detectorReady,
+        detectorKind: state.detectorKind,
         hasVideo: !!state.video,
         padding: state.settings.padding
       });
@@ -511,7 +628,7 @@
       if (state.settings.mode === 'auto' && !state.detector) initDetector();
       applyMode();
       saveManualPosition();
-      sendResponse({ ok: true, mode: state.settings.mode, detectorAvailable: state.detectorAvailable });
+      sendResponse({ ok: true, mode: state.settings.mode, detectorAvailable: state.detectorReady });
       return;
     }
     if (cmd === 'setPadding') {
@@ -524,6 +641,8 @@
       state.target = null;
       state.current = null;
       state.lastFaceSeenAt = 0;
+      state.noFaceHintShown = false;
+      state.startedAt = performance.now();
       if (!state.detector && state.settings.mode === 'auto') initDetector();
       showBadge('Pumpkin Head: recalibrating...');
       sendResponse({ ok: true });
@@ -534,14 +653,10 @@
   async function init() {
     log('Script loaded.', { url: location.href, readyState: document.readyState });
     await loadSettings();
-    initDetector();
     ensureOverlay();
+    // Start detector init in background (MediaPipe may take a moment).
+    initDetector().then(() => applyMode());
     applyMode();
-
-    if (!state.detectorAvailable && state.settings.mode === 'auto') {
-      log('No FaceDetector; manual mode will be used until available.');
-      showBadge('Pumpkin Head: FaceDetector API not available. Using manual mode (drag/scroll the pumpkin). You can enable chrome://flags/#enable-experimental-web-platform-features and reload.', 5000);
-    }
 
     try {
       chrome.runtime.onMessage.addListener(onMessage);
@@ -577,7 +692,7 @@
 
     state.startedAt = performance.now();
     state.raf = requestAnimationFrame(tick);
-    log('Ready.', { mode: state.settings.mode, detectorAvailable: state.detectorAvailable });
+    log('Ready.', { mode: state.settings.mode, detectorKind: state.detectorKind, detectorReady: state.detectorReady });
   }
 
   if (document.readyState === 'loading') {
