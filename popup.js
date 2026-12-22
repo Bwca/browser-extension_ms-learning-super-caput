@@ -4,6 +4,9 @@ const DEFAULTS = {
   overlay: 'pumpkin',
   motion: 'smooth',
   padding: 1.4,
+  scanIntervalMs: 180,
+  hideDelayMs: 250,
+  fadeMs: 70,
   manual: { x: 0.72, y: 0.58, size: 0.28 },
   recalibrateAt: 0
 };
@@ -13,6 +16,12 @@ const els = {
   mode: document.getElementById('mode'),
   overlay: document.getElementById('overlay'),
   motion: document.getElementById('motion'),
+  scanInterval: document.getElementById('scanInterval'),
+  scanIntervalValue: document.getElementById('scanIntervalValue'),
+  hideDelay: document.getElementById('hideDelay'),
+  hideDelayValue: document.getElementById('hideDelayValue'),
+  fade: document.getElementById('fade'),
+  fadeValue: document.getElementById('fadeValue'),
   padding: document.getElementById('padding'),
   paddingValue: document.getElementById('paddingValue'),
   recalibrate: document.getElementById('recalibrate'),
@@ -32,6 +41,20 @@ function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }
 
+function numSetting(v, fallback, min, max) {
+  const n = Number(v);
+  return Number.isFinite(n) ? clamp(n, min, max) : fallback;
+}
+
+function normalizeSpeedSettings() {
+  settings.scanIntervalMs = Math.round(numSetting(settings.scanIntervalMs, DEFAULTS.scanIntervalMs, 60, 500));
+  settings.hideDelayMs = Math.max(
+    Math.round(numSetting(settings.hideDelayMs, DEFAULTS.hideDelayMs, 100, 1000)),
+    settings.scanIntervalMs + 40
+  );
+  settings.fadeMs = Math.round(numSetting(settings.fadeMs, DEFAULTS.fadeMs, 0, 400));
+}
+
 async function sendToActiveTab(message) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -48,6 +71,7 @@ async function load() {
   const local = await chrome.storage.local.get('phCustomImage');
   customImageData = (local && local.phCustomImage) || '';
   settings = { ...DEFAULTS, ...(stored.phSettings || {}), manual: { ...DEFAULTS.manual, ...((stored.phSettings || {}).manual || {}) } };
+  normalizeSpeedSettings();
   if (Number(settings.padding) < 0.8) settings.padding = DEFAULTS.padding;
   if (! (stored.phSettings || {}).motion && (settings.overlay === 'bucket' || settings.overlay === 'bag' || settings.overlay === 'custom')) {
     settings.motion = 'stable';
@@ -72,6 +96,12 @@ function render() {
       els.customPreview.classList.remove('has-image');
     }
   }
+  els.scanInterval.value = String(settings.scanIntervalMs);
+  els.scanIntervalValue.textContent = `(${settings.scanIntervalMs} ms)`;
+  els.hideDelay.value = String(settings.hideDelayMs);
+  els.hideDelayValue.textContent = `(${settings.hideDelayMs} ms)`;
+  els.fade.value = String(settings.fadeMs);
+  els.fadeValue.textContent = `(${settings.fadeMs} ms)`;
   const padPct = Math.round(clamp(Number(settings.padding) || 0, 0, 3.0) * 100);
   els.padding.value = String(padPct);
   els.paddingValue.textContent = `(${padPct}%)`;
@@ -90,6 +120,7 @@ async function save(patch = {}) {
     ...patch,
     manual: { ...settings.manual, ...(patch.manual || {}) }
   };
+  normalizeSpeedSettings();
   await chrome.storage.sync.set({ phSettings: settings });
   render();
 }
@@ -113,6 +144,18 @@ els.motion.addEventListener('change', () => save({ motion: els.motion.value }));
 els.padding.addEventListener('input', () => {
   const v = clamp(Number(els.padding.value) / 100, 0, 3.0);
   save({ padding: v });
+});
+els.scanInterval.addEventListener('input', () => {
+  const v = clamp(Math.round(Number(els.scanInterval.value)), 60, 500);
+  save({ scanIntervalMs: v });
+});
+els.hideDelay.addEventListener('input', () => {
+  const v = clamp(Math.round(Number(els.hideDelay.value)), 100, 1000);
+  save({ hideDelayMs: v });
+});
+els.fade.addEventListener('input', () => {
+  const v = clamp(Math.round(Number(els.fade.value)), 0, 400);
+  save({ fadeMs: v });
 });
 els.recalibrate.addEventListener('click', () => save({ recalibrateAt: Date.now() }));
 els.resetManual.addEventListener('click', () => save({ manual: { ...DEFAULTS.manual } }));

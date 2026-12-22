@@ -7,6 +7,9 @@
     overlay: 'pumpkin', // 'pumpkin' | 'bucket' | 'bag'
     motion: 'smooth', // 'smooth' | 'stable'
     padding: 1.4,
+    scanIntervalMs: 180, // how often face detection runs
+    hideDelayMs: 250, // grace period after the face disappears before hiding
+    fadeMs: 70, // overlay fade-out duration
     manual: { x: 0.72, y: 0.58, size: 0.28 } // relative to video content rect
   };
 
@@ -135,6 +138,19 @@
   };
 
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function numSetting(v, fallback, min, max) {
+    const n = Number(v);
+    return Number.isFinite(n) ? clamp(n, min, max) : fallback;
+  }
+  function normalizeSpeedSettings() {
+    const s = state.settings;
+    s.scanIntervalMs = Math.round(numSetting(s.scanIntervalMs, DEFAULTS.scanIntervalMs, 60, 500));
+    s.hideDelayMs = Math.max(
+      Math.round(numSetting(s.hideDelayMs, DEFAULTS.hideDelayMs, 100, 1000)),
+      s.scanIntervalMs + 40
+    );
+    s.fadeMs = Math.round(numSetting(s.fadeMs, DEFAULTS.fadeMs, 0, 400));
+  }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function log(...args) { console.log('[SuperCaput]', ...args); }
 
@@ -469,6 +485,7 @@ pico.instantiate_detection_memory = function(size)
       const stored = await chrome.storage.sync.get('phSettings');
       const s = stored && stored.phSettings ? stored.phSettings : {};
       state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
+      normalizeSpeedSettings();
       // Migrate too-small padding from older versions.
       if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
       // Solid overlays default to stable motion unless explicitly set.
@@ -504,6 +521,7 @@ pico.instantiate_detection_memory = function(size)
     const s = changes.phSettings.newValue || {};
     const prevRecal = (state.settings && state.settings.recalibrateAt) || 0;
     state.settings = { ...DEFAULTS, ...s, manual: { ...DEFAULTS.manual, ...(s.manual || {}) } };
+    normalizeSpeedSettings();
     if (Number(state.settings.padding) < 0.8) state.settings.padding = DEFAULTS.padding;
     if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
       state.settings.motion = 'stable';
@@ -580,6 +598,7 @@ pico.instantiate_detection_memory = function(size)
       pumpkin.dataset.overlay = key;
       pumpkin.dataset.customSrc = customSrc;
     }
+    pumpkin.style.transitionDuration = `${state.settings.fadeMs ?? DEFAULTS.fadeMs}ms`;
     return pumpkin;
   }
   function getPumpkin() { return document.getElementById('ph-pumpkin'); }
@@ -731,9 +750,14 @@ pico.instantiate_detection_memory = function(size)
     applyMode();
 
     if (isAutoMode()) {
+      const scanIntervalMs = numSetting(state.settings.scanIntervalMs, DEFAULTS.scanIntervalMs, 60, 500);
+      const hideDelayMs = Math.max(
+        numSetting(state.settings.hideDelayMs, DEFAULTS.hideDelayMs, 100, 1000),
+        scanIntervalMs + 40
+      );
       const noMovement = state.settings.motion === 'none';
       const hasPlacement = !!(state.target && state.current);
-      if ((ts - state.lastDetectionAt) > 180 && video.readyState >= 2 && video.videoWidth) {
+      if ((ts - state.lastDetectionAt) > scanIntervalMs && video.readyState >= 2 && video.videoWidth) {
         state.lastDetectionAt = ts;
         try {
           const faces = detectFacesOnVideo(video);
@@ -753,7 +777,7 @@ pico.instantiate_detection_memory = function(size)
           showBadge('Super Caput: face detection error — switched to manual mode. Drag the overlay where you want it.', 4500);
         }
       }
-      const seenRecently = (performance.now() - state.lastFaceSeenAt) < 250;
+      const seenRecently = (performance.now() - state.lastFaceSeenAt) < hideDelayMs;
       if (!seenRecently) {
         // Face is gone: forget the old placement so the next appearance
         // (possibly elsewhere in the frame) is placed fresh, even in

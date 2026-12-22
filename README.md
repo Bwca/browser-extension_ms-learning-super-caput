@@ -44,7 +44,7 @@ For quick debugging, paste `pumpkin-console-test.js` (see `junk/pumpkin` shared 
 
 - `manifest.json` — MV3 extension manifest
 - `content.js` / `content.css` — injected into Learn pages/video iframe; finds the `<video>`, runs face detection, draws the overlay
-- `popup.html` / `popup.js` / `popup.css` — extension popup (toggle/mode/overlay/motion/padding)
+- `popup.html` / `popup.js` / `popup.css` — extension popup (toggle/mode/overlay/motion/detection speed/padding)
 - `upload.html` / `upload.js` — WIP custom image upload page (hidden from UI for now)
 - `THIRD_PARTY_NOTICES.md` — third-party license notices (pico.js, pico facefinder cascade)
 - `icons/` — extension icons
