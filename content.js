@@ -476,6 +476,14 @@ pico.instantiate_detection_memory = function(size)
     if (!s.motion && (state.settings.overlay === 'bucket' || state.settings.overlay === 'bag' || state.settings.overlay === 'custom')) {
       state.settings.motion = 'stable';
     }
+    // If custom overlay selected but image not loaded yet, load it.
+    if (state.settings.overlay === 'custom' && !state.customImage) {
+      loadCustomImage().then(() => {
+        const pumpkin = document.getElementById('ph-pumpkin');
+        if (pumpkin) { pumpkin.dataset.overlay = ''; pumpkin.dataset.customSrc = ''; }
+        ensureOverlay();
+      }).catch(() => {});
+    }
     applyMode();
     if (!state.settings.enabled) hidePumpkin();
     if (s.recalibrateAt && s.recalibrateAt !== prevRecal) {
@@ -486,6 +494,17 @@ pico.instantiate_detection_memory = function(size)
 
   // ---------- overlay ----------
   function ensureOverlay() {
+    // Lazy-load custom image if needed (e.g. storage change missed).
+    if (state.settings.overlay === 'custom' && !state.customImage && !state._customImageLoading) {
+      state._customImageLoading = true;
+      loadCustomImage().then(() => {
+        state._customImageLoading = false;
+        if (state.customImage) {
+          const p = document.getElementById('ph-pumpkin');
+          if (p) { p.dataset.overlay = ''; p.dataset.customSrc = ''; }
+        }
+      }).catch(() => { state._customImageLoading = false; });
+    }
     let root = document.getElementById('ph-overlay-root');
     if (!root) {
       root = document.createElement('div');

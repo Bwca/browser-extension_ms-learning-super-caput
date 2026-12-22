@@ -130,8 +130,13 @@ els.customImage.addEventListener('change', async () => {
   try {
     customImageData = await readImageAsDataUrl(file, 512);
     await chrome.storage.local.set({ phCustomImage: customImageData });
+    // Auto-select custom overlay when an image is uploaded.
+    if (settings.overlay !== 'custom') {
+      await save({ overlay: 'custom', motion: settings.motion === 'smooth' ? 'stable' : settings.motion });
+    } else {
+      render();
+    }
     els.status.textContent = 'Custom image saved.';
-    render();
   } catch (err) {
     console.error(err);
     els.status.textContent = 'Could not load that image.';
